@@ -45,7 +45,7 @@ export const VENTURES: Venture[] = [
     description:
       "Publishing and study-systems venture producing physical productivity journals, six science-backed eBooks, and practical systems for daily focus without burnout.",
     stack: ["Physical Journals", "eBooks", "Study Systems"],
-    primaryUrl: "https://www.chintan.store/journals",
+    primaryUrl: "https://www.chintan.store",
     directLinks: [
       { label: "Resources", href: "https://www.chintan.store/resources" },
       { label: "YouTube", href: "https://www.youtube.com/@ChintanGlobal" },

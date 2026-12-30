@@ -53,7 +53,7 @@ export function JsonLd() {
           "https://youtube.com/@storiesbysohaan",
           "https://instagram.com/storiesbysohan",
           "https://focalyst.online/app",
-          "https://www.chintan.store/journals",
+          "https://www.chintan.store",
           FLAGSHIP_BOOK.links.amazonIndia,
         ],
       },
