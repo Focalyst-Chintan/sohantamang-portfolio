@@ -1,3 +1,9 @@
+export interface BookAction {
+  label: string;
+  href: string;
+  primary?: boolean;
+}
+
 export interface FlagshipBook {
   id: string;
   title: string;
@@ -10,6 +16,7 @@ export interface FlagshipBook {
     polarEbook: string;
     freeChapter1: string;
   };
+  actions: BookAction[];
 }
 
 export interface ProductivityBook {
@@ -23,7 +30,7 @@ export interface ProductivityBook {
 export const FLAGSHIP_BOOK: FlagshipBook = {
   id: "i-am-not-done-yet",
   title: "I Am Not Done Yet",
-  rating: "4.8 / 5 on Amazon",
+  rating: "4.8 / 5 ON AMAZON",
   cover: "/images/books/i-am-not-done-yet.png",
   description:
     "Published memoir on resilience, first-generation ambition, and pushing forward through setbacks.",
@@ -36,6 +43,25 @@ export const FLAGSHIP_BOOK: FlagshipBook = {
     freeChapter1:
       "https://drive.google.com/file/d/1u0DfOxeo8zYe6sPC-k-Cnudda4T56rjV/view?usp=sharing",
   },
+  actions: [
+    {
+      label: "Amazon India",
+      href: "https://www.amazon.in/dp/B0FT8DM8DS",
+      primary: true,
+    },
+    {
+      label: "Paperback International",
+      href: "https://store.pothi.com/book/sohan-tamang-i-am-not-done-yet/",
+    },
+    {
+      label: "Chapter One",
+      href: "https://drive.google.com/file/d/1u0DfOxeo8zYe6sPC-k-Cnudda4T56rjV/view?usp=sharing",
+    },
+    {
+      label: "eBook Download",
+      href: "https://polar.sh/checkout/polar_c_ao7ZdOrzHw8e7Phm1ac2L3DhxAf66zPfTxFjF0nsNGZ",
+    },
+  ],
 };
 
 export const SIX_BOOK_BUNDLE = {
