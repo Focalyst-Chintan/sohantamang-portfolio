@@ -17,56 +17,88 @@ import type { Venture } from "@/data/ventures";
 import { KnowMoreButton } from "@/components/ui/KnowMoreButton";
 import { EDITORIAL_EASE } from "@/components/motion/MotionPrimitives";
 
-interface WheelStopProps {
+// Single shared circle coordinate system (SVG + HTML use exact same pixels)
+const WHEEL_WIDTH = 320;
+const WHEEL_HEIGHT = 440;
+const CIRCLE_R = 360;
+const CIRCLE_CX = -280; // Rightmost point of circle sits at x = -280 + 360 = 80px
+const CIRCLE_CY = WHEEL_HEIGHT / 2; // 220px
+const ANGLE_STEP_DEG = 26;
+
+interface PolarWheelItemProps {
   venture: Venture;
-  index: number;
-  smoothProgress: MotionValue<number>;
-  total: number;
+  itemIndex: number;
+  smoothIndex: MotionValue<number>;
   isActive: boolean;
   onSelect: (index: number) => void;
 }
 
-function WheelStopItem({
+function PolarWheelItem({
   venture,
-  index,
-  smoothProgress,
-  total,
+  itemIndex,
+  smoothIndex,
   isActive,
   onSelect,
-}: WheelStopProps) {
-  // Map continuous scroll progress [0..1] to item index [0..total-1]
-  const activeFloat = useTransform(smoothProgress, [0, 1], [0, total - 1]);
-  const delta = useTransform(activeFloat, (val) => index - val);
+}: PolarWheelItemProps) {
+  const delta = useTransform(smoothIndex, (s) => itemIndex - s);
+  const angleDeg = useTransform(delta, (d) => d * ANGLE_STEP_DEG);
+  const angleRad = useTransform(angleDeg, (deg) => (deg * Math.PI) / 180);
 
-  // Position along a vertical left-edge circular arc (center at y=0, x=44)
-  const angleRad = useTransform(delta, (d) => d * 0.48);
-  const x = useTransform(angleRad, (a) => Math.cos(a) * 44 - 16);
-  const y = useTransform(angleRad, (a) => Math.sin(a) * 145);
-  const opacity = useTransform(delta, [-2, -1, 0, 1, 2], [0.22, 0.48, 1, 0.48, 0.22]);
-  const scale = useTransform(delta, [-1.5, 0, 1.5], [0.9, 1, 0.9]);
+  // Exact perimeter point (x, y) on the shared circle
+  const x = useTransform(angleRad, (rad) => CIRCLE_CX + CIRCLE_R * Math.cos(rad));
+  const y = useTransform(angleRad, (rad) => CIRCLE_CY + CIRCLE_R * Math.sin(rad));
+
+  // Label tilt, scale, and opacity along the curve
+  const labelRotate = useTransform(angleDeg, (deg) => deg * 0.45);
+  const labelScale = useTransform(delta, [-1.4, 0, 1.4], [0.85, 1, 0.85]);
+  const labelOpacity = useTransform(
+    delta,
+    [-2, -1, 0, 1, 2],
+    [0.18, 0.38, 1, 0.38, 0.18]
+  );
+
+  // Single dot on the arc: scales 6px (#B3B3B3) -> 10px (#E61E32) at 0 deg
+  const dotSize = useTransform(delta, [-0.6, 0, 0.6], [6, 10, 6]);
+  const dotColor = useTransform(
+    delta,
+    [-0.38, 0, 0.38],
+    ["#B3B3B3", "#E61E32", "#B3B3B3"]
+  );
 
   return (
     <motion.button
       type="button"
-      onClick={() => onSelect(index)}
-      style={{ x, y, opacity, scale }}
-      className="absolute left-0 top-1/2 -translate-y-1/2 flex min-h-[44px] items-center gap-3 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E61E32] cursor-pointer"
+      onClick={() => onSelect(itemIndex)}
+      style={{ x, y }}
+      aria-current={isActive ? "true" : undefined}
+      className="absolute left-0 top-0 h-0 w-0 overflow-visible focus-visible:outline-none cursor-pointer group"
     >
-      <span
+      {/* Single perimeter dot centered dead-on (x, y) */}
+      <motion.span
         aria-hidden="true"
-        className={`h-2.5 w-2.5 shrink-0 rounded-full border transition-colors duration-200 ${
-          isActive
-            ? "border-[#E61E32] bg-[#E61E32]"
-            : "border-[#000000] bg-[#FFFFFF]"
-        }`}
+        style={{
+          width: dotSize,
+          height: dotSize,
+          backgroundColor: dotColor,
+        }}
+        className="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full"
       />
-      <span
-        className={`font-doto text-sm sm:text-base tracking-[0.06em] uppercase whitespace-nowrap transition-colors duration-200 ${
-          isActive ? "font-extrabold text-[#000000]" : "font-medium text-[#000000]/75"
+
+      {/* Venture label neatly to the right of its dot (x + 22px, y) */}
+      <motion.span
+        style={{
+          rotate: labelRotate,
+          scale: labelScale,
+          opacity: labelOpacity,
+        }}
+        className={`absolute left-[22px] top-0 -translate-y-1/2 origin-left whitespace-nowrap font-doto text-xl tracking-[0.06em] uppercase transition-colors duration-200 ${
+          isActive
+            ? "font-bold text-[#000000]"
+            : "font-medium text-[#737373] group-hover:text-[#000000]"
         }`}
       >
         {venture.name}
-      </span>
+      </motion.span>
     </motion.button>
   );
 }
@@ -84,10 +116,11 @@ export function VenturesArcShowcase({ ventures }: { ventures: Venture[] }) {
     offset: ["start start", "end end"],
   });
 
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 160,
-    damping: 28,
-    restDelta: 0.001,
+  const rawIndex = useTransform(scrollYProgress, [0, 1], [0, Math.max(0, total - 1)]);
+  const smoothIndex = useSpring(rawIndex, {
+    stiffness: 140,
+    damping: 24,
+    mass: 0.5,
   });
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
@@ -128,9 +161,9 @@ export function VenturesArcShowcase({ ventures }: { ventures: Venture[] }) {
       className="relative h-[280vh] lg:h-[320vh] border-b border-[#B3B3B3]/60 bg-[#F7F7F7]"
     >
       <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
-        <div className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-8">
-          {/* Clean Section Header (No Numbers) */}
-          <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-[#B3B3B3]/60 pb-4 lg:mb-10">
+        <div className="mx-auto w-full max-w-6xl px-5 py-6 sm:px-8">
+          {/* Section Header */}
+          <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-[#B3B3B3]/60 pb-4 lg:mb-8">
             <h2 className="font-doto text-xl font-extrabold tracking-[0.1em] uppercase text-[#000000] sm:text-2xl">
               SELECTED VENTURES
             </h2>
@@ -139,80 +172,101 @@ export function VenturesArcShowcase({ ventures }: { ventures: Venture[] }) {
             </span>
           </div>
 
-          {/* Mobile Quick Switcher Pills + Desktop Curved Wheel */}
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center lg:gap-10">
-            {/* Mobile Compact Horizontal Wheel Pills */}
-            <div className="flex flex-wrap gap-2 lg:hidden">
-              {items.map((venture, idx) => {
-                const isActive = idx === activeIdx;
-                return (
-                  <button
-                    key={venture.id}
-                    type="button"
-                    onClick={() => handleSelectStop(idx)}
-                    className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-2 font-doto text-xs font-bold tracking-[0.06em] uppercase transition-colors duration-200 cursor-pointer ${
-                      isActive
-                        ? "border-[#000000] bg-[#000000] text-[#FFFFFF]"
-                        : "border-[#B3B3B3] bg-[#FFFFFF] text-[#000000]"
-                    }`}
-                  >
-                    {isActive && (
-                      <span
-                        aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-[#E61E32]"
-                      />
-                    )}
-                    <span>{venture.name}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Desktop Left Vertical Curved Wheel */}
-            <div className="hidden lg:col-span-4 lg:flex lg:items-center">
-              <div className="relative h-[320px] w-full max-w-[300px]">
-                {/* Vertical Left-Edge Circular Arc SVG */}
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-center lg:gap-10">
+            {/* ================= MOBILE (< lg) COMPACT CURVED ARC INDICATOR ================= */}
+            <div className="lg:hidden">
+              <div className="relative mx-auto w-full max-w-[360px] pb-2">
                 <svg
-                  viewBox="0 0 120 320"
-                  className="pointer-events-none absolute inset-y-0 left-0 h-full w-[120px] overflow-visible"
+                  viewBox="0 0 360 32"
+                  className="w-full h-8 overflow-visible"
                   aria-hidden="true"
                 >
                   <path
-                    d="M 8 16 Q 68 160 8 304"
+                    d="M 16 26 Q 180 -6 344 26"
                     fill="none"
                     stroke="#B3B3B3"
-                    strokeWidth="1.25"
+                    strokeWidth="1"
                   />
-                  {/* Static center focus ring */}
-                  <circle
-                    cx="38"
-                    cy="160"
-                    r="9"
-                    fill="none"
-                    stroke="#E61E32"
-                    strokeWidth="1.25"
-                    strokeOpacity="0.45"
-                  />
+                  {items.map((venture, idx) => {
+                    const t = idx / Math.max(1, total - 1);
+                    // Quadratic Bezier P0(16,26), P1(180,-6), P2(344,26)
+                    const mt = 1 - t;
+                    const px = mt * mt * 16 + 2 * mt * t * 180 + t * t * 344;
+                    const py = mt * mt * 26 + 2 * mt * t * -6 + t * t * 26;
+                    const isCurrent = idx === activeIdx;
+                    return (
+                      <circle
+                        key={venture.id}
+                        cx={px}
+                        cy={py}
+                        r={isCurrent ? 5 : 3}
+                        fill={isCurrent ? "#E61E32" : "#B3B3B3"}
+                      />
+                    );
+                  })}
                 </svg>
 
-                {/* Rotating Venture Names Along the Curve */}
-                <div className="relative h-full w-full pl-3">
-                  {items.map((venture, idx) => (
-                    <WheelStopItem
-                      key={venture.id}
-                      venture={venture}
-                      index={idx}
-                      smoothProgress={smoothProgress}
-                      total={total}
-                      isActive={idx === activeIdx}
-                      onSelect={handleSelectStop}
-                    />
-                  ))}
+                <div className="mt-1 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {items.map((venture, idx) => {
+                    const isCurrent = idx === activeIdx;
+                    return (
+                      <button
+                        key={venture.id}
+                        type="button"
+                        onClick={() => handleSelectStop(idx)}
+                        className={`min-h-[40px] rounded-full border px-3 py-1.5 font-doto text-[11px] tracking-[0.06em] uppercase transition-colors duration-200 cursor-pointer ${
+                          isCurrent
+                            ? "border-[#000000] bg-[#000000] font-bold text-[#FFFFFF]"
+                            : "border-[#B3B3B3] bg-[#FFFFFF] font-medium text-[#000000]/75"
+                        }`}
+                      >
+                        {venture.name}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>
 
-            {/* Right Active Venture Showcase Card (Direct External Links, Zero Modal) */}
+            {/* ================= DESKTOP (lg+) EXACT POLAR-MATH CURVED WHEEL ================= */}
+            <div className="hidden lg:col-span-4 lg:flex lg:items-center">
+              <div
+                className="relative overflow-hidden select-none"
+                style={{ width: WHEEL_WIDTH, height: WHEEL_HEIGHT }}
+              >
+                {/* Shared 1px Steel Grey Circle Arc */}
+                <svg
+                  width={WHEEL_WIDTH}
+                  height={WHEEL_HEIGHT}
+                  viewBox={`0 0 ${WHEEL_WIDTH} ${WHEEL_HEIGHT}`}
+                  className="pointer-events-none absolute inset-0"
+                  aria-hidden="true"
+                >
+                  <circle
+                    cx={CIRCLE_CX}
+                    cy={CIRCLE_CY}
+                    r={CIRCLE_R}
+                    fill="none"
+                    stroke="#B3B3B3"
+                    strokeWidth="1"
+                  />
+                </svg>
+
+                {/* 4 Venture Stops Riding Exact Polar Coordinates on the Arc */}
+                {items.map((venture, idx) => (
+                  <PolarWheelItem
+                    key={venture.id}
+                    venture={venture}
+                    itemIndex={idx}
+                    smoothIndex={smoothIndex}
+                    isActive={idx === activeIdx}
+                    onSelect={handleSelectStop}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* ================= RIGHT ACTIVE VENTURE CARD ================= */}
             <div className="lg:col-span-8">
               <AnimatePresence mode="wait">
                 <motion.article
@@ -221,30 +275,29 @@ export function VenturesArcShowcase({ ventures }: { ventures: Venture[] }) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={prefersReduced ? undefined : { opacity: 0, y: -10 }}
                   transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
-                  className="rounded-2xl border border-[#B3B3B3] bg-[#FFFFFF] p-5 sm:p-8"
+                  className="rounded-2xl border border-[#B3B3B3] bg-[#FFFFFF] p-6 sm:p-8"
                 >
-                  <div className="flex flex-col gap-5 border-b border-[#B3B3B3]/50 pb-5 sm:flex-row sm:items-center">
-                    <div className="flex items-center justify-center rounded-xl border border-[#B3B3B3]/60 bg-[#F7F7F7] px-6 py-4 sm:px-7 sm:py-5">
-                      {activeVenture.logo && (
+                  {/* Clean Horizontal Editorial Logo Header (Large, Trimmed Wordmark) */}
+                  <div className="border-b border-[#B3B3B3]/50 pb-5">
+                    <h3 className="sr-only">{activeVenture.name}</h3>
+                    {activeVenture.logo && (
+                      <div className="flex items-center">
                         <Image
                           src={activeVenture.logo}
-                          alt={`${activeVenture.name} logo`}
-                          width={200}
-                          height={200}
-                          className="h-16 w-auto sm:h-20 object-contain grayscale contrast-125"
+                          alt={activeVenture.name}
+                          width={480}
+                          height={160}
+                          className="h-14 sm:h-16 md:h-20 w-auto max-w-[240px] object-contain object-left grayscale contrast-125 mix-blend-multiply"
                         />
-                      )}
-                    </div>
+                      </div>
+                    )}
 
-                    <div className="flex-1">
-                      <h3 className="font-doto text-2xl font-extrabold tracking-[0.06em] uppercase text-[#000000] sm:text-3xl">
-                        {activeVenture.name}
-                      </h3>
-                      <p className="mt-1 font-garamond text-lg text-[#000000]/75">
+                    <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
+                      <p className="font-garamond text-lg font-medium text-[#000000]/80">
                         {activeVenture.role}
                       </p>
                       {activeVenture.period && (
-                        <p className="mt-1 font-doto text-[11px] tracking-[0.08em] uppercase text-[#000000]/50">
+                        <p className="font-doto text-[11px] tracking-[0.08em] uppercase text-[#000000]/55">
                           {activeVenture.period}
                         </p>
                       )}
@@ -298,7 +351,7 @@ export function VenturesArcShowcase({ ventures }: { ventures: Venture[] }) {
                 </motion.article>
               </AnimatePresence>
 
-              <div className="mt-6">
+              <div className="mt-5">
                 <Link
                   href="/work"
                   className="inline-flex items-center gap-2 font-doto text-xs font-bold tracking-[0.12em] uppercase text-[#000000] underline decoration-[#B3B3B3] underline-offset-4 transition-colors duration-200 hover:decoration-[#E61E32]"
