@@ -307,9 +307,7 @@ export function WorkPageContent({
                             rel="noopener noreferrer"
                             className="group/reel inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#B3B3B3]/60 px-4 py-2 font-doto text-[11px] font-bold tracking-[0.12em] uppercase text-[#FFFFFF] transition-colors duration-200 hover:border-[#E61E32] hover:bg-[#E61E32] hover:text-[#FFFFFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E61E32]"
                           >
-                            <span>
-                              Watch {video.label}
-                            </span>
+                            <span>{video.label}</span>
                             <ExternalArrowSmall />
                           </a>
                         ))

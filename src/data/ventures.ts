@@ -89,6 +89,7 @@ export const VENTURES: Venture[] = [
     id: "medical-techie",
     name: "Medical Techie",
     role: "Creator & Host",
+    logo: "/images/logos/medical-techie.png",
     description:
       "Upcoming specialized short-form media channel covering MedTech breakthroughs, AI in healthcare, medical robotics, and global health-tech headlines for doctors, medical students, researchers, and builders. Active today on LinkedIn.",
     stack: ["MedTech", "Clinical AI", "Short-Form Media"],

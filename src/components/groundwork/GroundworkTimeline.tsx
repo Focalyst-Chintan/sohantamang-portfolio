@@ -9,7 +9,7 @@ import {
   useScroll,
   useSpring,
 } from "framer-motion";
-import type { GroundworkEntry } from "@/data/groundwork";
+import type { GroundworkEntry, GroundworkPhoto } from "@/data/groundwork";
 import { KnowMoreButton } from "@/components/ui/KnowMoreButton";
 import {
   EDITORIAL_EASE,
@@ -29,7 +29,9 @@ export function GroundworkTimeline({ entries }: GroundworkTimelineProps) {
   const [selectedEntry, setSelectedEntry] = useState<GroundworkEntry | null>(
     null
   );
-  const [expandedPhoto, setExpandedPhoto] = useState<string | null>(null);
+  const [expandedPhoto, setExpandedPhoto] = useState<GroundworkPhoto | null>(
+    null
+  );
   const prefersReduced = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
@@ -186,10 +188,7 @@ export function GroundworkTimeline({ entries }: GroundworkTimelineProps) {
                           <span className="font-doto text-xs font-extrabold tracking-[0.14em] uppercase text-[#000000]">
                             {entry.date}
                           </span>
-                          <span
-                            aria-hidden="true"
-                            className="text-[#B3B3B3]"
-                          >
+                          <span aria-hidden="true" className="text-[#B3B3B3]">
                             ·
                           </span>
                           <span className="font-doto text-[11px] tracking-[0.1em] uppercase text-[#000000]/65">
@@ -220,14 +219,14 @@ export function GroundworkTimeline({ entries }: GroundworkTimelineProps) {
                         <KnowMoreButton
                           onClick={() => openDrawer(entry)}
                           label="Know More"
-                          ariaLabel={`Read field notes for ${entry.title}`}
+                          ariaLabel={`Read field record for ${entry.title}`}
                         />
                         <span className="font-doto text-[10px] tracking-[0.12em] uppercase text-[#000000]/55">
                           {entry.photos.length > 0
                             ? `${entry.photos.length} ${
                                 entry.photos.length === 1 ? "PHOTO" : "PHOTOS"
-                              } · FIELD NOTES`
-                            : "FIELD NOTES"}
+                              } · FIELD REPORT`
+                            : "FIELD REPORT"}
                         </span>
                       </div>
                     </article>
@@ -239,7 +238,7 @@ export function GroundworkTimeline({ entries }: GroundworkTimelineProps) {
         </div>
       </section>
 
-      {/* Interactive Field-Record Drawer (Spring-Free 200ms Transition) */}
+      {/* Editorial Article Reader Drawer (Spring-Free 200ms Transition) */}
       <AnimatePresence>
         {selectedEntry && (
           <div
@@ -251,7 +250,7 @@ export function GroundworkTimeline({ entries }: GroundworkTimelineProps) {
             {/* Backdrop */}
             <motion.button
               type="button"
-              aria-label="Close field record"
+              aria-label="Close field report"
               onClick={closeDrawer}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -260,16 +259,16 @@ export function GroundworkTimeline({ entries }: GroundworkTimelineProps) {
               className="fixed inset-0 bg-[#000000]/65 cursor-pointer"
             />
 
-            {/* Slide-Over / Bottom-Sheet Panel */}
+            {/* Scrollable Article Slide-Over / Bottom-Sheet */}
             <motion.div
               initial={prefersReduced ? { opacity: 0 } : { x: 40, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               exit={prefersReduced ? { opacity: 0 } : { x: 40, opacity: 0 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="relative z-10 flex max-h-[88svh] w-full flex-col overflow-hidden rounded-t-2xl border-t border-[#B3B3B3] bg-[#FFFFFF] text-[#000000] sm:h-full sm:max-h-none sm:max-w-xl sm:rounded-none sm:rounded-l-2xl sm:border-l sm:border-t-0"
+              className="relative z-10 flex max-h-[90svh] w-full flex-col overflow-hidden rounded-t-2xl border-t border-[#B3B3B3] bg-[#FFFFFF] text-[#000000] sm:h-full sm:max-h-none sm:max-w-2xl sm:rounded-none sm:rounded-l-2xl sm:border-l sm:border-t-0"
             >
-              {/* Drawer Header */}
-              <div className="flex items-start justify-between gap-4 border-b border-[#B3B3B3]/60 bg-[#F7F7F7] px-6 py-5 sm:px-8">
+              {/* Sticky Reader Top Bar */}
+              <div className="flex items-start justify-between gap-4 border-b border-[#B3B3B3]/60 bg-[#F7F7F7] px-6 py-5 sm:px-9 sm:py-6">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span className="font-doto text-xs font-extrabold tracking-[0.14em] uppercase text-[#E61E32]">
@@ -281,10 +280,19 @@ export function GroundworkTimeline({ entries }: GroundworkTimelineProps) {
                     <span className="font-doto text-[11px] tracking-[0.1em] uppercase text-[#000000]/65">
                       {selectedEntry.location}
                     </span>
+                    {selectedEntry.status === "UPCOMING" && (
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E61E32] bg-[#FFFFFF] px-2.5 py-0.5 font-doto text-[10px] font-bold tracking-[0.12em] uppercase text-[#E61E32]">
+                        <span
+                          aria-hidden="true"
+                          className="inline-block h-1.5 w-1.5 rounded-full bg-[#E61E32]"
+                        />
+                        UPCOMING
+                      </span>
+                    )}
                   </div>
                   <h3
                     id="field-drawer-title"
-                    className="mt-2 font-garamond text-2xl font-semibold leading-snug text-[#000000]"
+                    className="mt-2.5 font-garamond text-2xl font-semibold leading-snug text-[#000000] sm:text-3xl"
                   >
                     {selectedEntry.title}
                   </h3>
@@ -301,35 +309,73 @@ export function GroundworkTimeline({ entries }: GroundworkTimelineProps) {
                 </button>
               </div>
 
-              {/* Scrollable Drawer Body */}
-              <div className="flex-1 overflow-y-auto px-6 py-6 sm:px-8 sm:py-8">
-                {/* 1. Photo Gallery */}
-                <div>
-                  <p className="font-doto text-[11px] font-bold tracking-[0.14em] uppercase text-[#000000]/60">
-                    PHOTO RECORD
-                  </p>
+              {/* Scrollable Editorial Article Body */}
+              <article className="flex-1 overflow-y-auto px-6 py-7 sm:px-9 sm:py-9">
+                <div className="space-y-7">
+                  {selectedEntry.paragraphs.map((paragraph, pIdx) => {
+                    const photoAfter = selectedEntry.photos[pIdx];
+                    return (
+                      <div key={pIdx} className="space-y-7">
+                        <p className="font-garamond text-[19px] leading-[1.74] text-[#000000]/90 sm:text-[20px]">
+                          {paragraph}
+                        </p>
 
-                  {selectedEntry.photos.length > 0 ? (
-                    <div className="mt-3 grid grid-cols-2 gap-3">
-                      {selectedEntry.photos.map((photoSrc, photoIdx) => (
+                        {photoAfter && (
+                          <figure className="overflow-hidden rounded-xl border border-[#B3B3B3] bg-[#F7F7F7]">
+                            <button
+                              type="button"
+                              onClick={() => setExpandedPhoto(photoAfter)}
+                              aria-label={`Expand photo: ${photoAfter.caption}`}
+                              className="group block w-full overflow-hidden bg-[#000000]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E61E32] cursor-pointer"
+                            >
+                              <Image
+                                src={photoAfter.src}
+                                alt={photoAfter.caption}
+                                width={1400}
+                                height={1050}
+                                className="max-h-[480px] w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.015]"
+                              />
+                            </button>
+                            <figcaption className="border-t border-[#B3B3B3]/50 px-4 py-3 font-garamond text-[15px] leading-snug text-[#000000]/75 sm:px-5">
+                              {photoAfter.caption}
+                            </figcaption>
+                          </figure>
+                        )}
+                      </div>
+                    );
+                  })}
+
+                  {/* Render any extra photos beyond paragraph count */}
+                  {selectedEntry.photos
+                    .slice(selectedEntry.paragraphs.length)
+                    .map((extraPhoto) => (
+                      <figure
+                        key={extraPhoto.src}
+                        className="overflow-hidden rounded-xl border border-[#B3B3B3] bg-[#F7F7F7]"
+                      >
                         <button
-                          key={photoSrc}
                           type="button"
-                          onClick={() => setExpandedPhoto(photoSrc)}
-                          aria-label={`Expand field photo ${photoIdx + 1}`}
-                          className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-[#B3B3B3] bg-[#F7F7F7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E61E32] cursor-pointer"
+                          onClick={() => setExpandedPhoto(extraPhoto)}
+                          aria-label={`Expand photo: ${extraPhoto.caption}`}
+                          className="group block w-full overflow-hidden bg-[#000000]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E61E32] cursor-pointer"
                         >
                           <Image
-                            src={photoSrc}
-                            alt={`${selectedEntry.title} field photo ${photoIdx + 1}`}
-                            fill
-                            className="object-cover transition-transform duration-200 group-hover:scale-105"
+                            src={extraPhoto.src}
+                            alt={extraPhoto.caption}
+                            width={1400}
+                            height={1050}
+                            className="max-h-[480px] w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.015]"
                           />
                         </button>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="mt-3 flex min-h-[140px] flex-col items-center justify-center rounded-xl border border-dashed border-[#B3B3B3] bg-[#F7F7F7] px-6 py-8 text-center">
+                        <figcaption className="border-t border-[#B3B3B3]/50 px-4 py-3 font-garamond text-[15px] leading-snug text-[#000000]/75 sm:px-5">
+                          {extraPhoto.caption}
+                        </figcaption>
+                      </figure>
+                    ))}
+
+                  {/* Clean upcoming placeholder note when no photos exist yet */}
+                  {selectedEntry.photos.length === 0 && (
+                    <div className="flex min-h-[140px] flex-col items-center justify-center rounded-xl border border-dashed border-[#B3B3B3] bg-[#F7F7F7] px-6 py-8 text-center">
                       <span
                         aria-hidden="true"
                         className="font-doto text-xs font-extrabold tracking-[0.18em] text-[#E61E32]"
@@ -337,34 +383,13 @@ export function GroundworkTimeline({ entries }: GroundworkTimelineProps) {
                         {"///"}
                       </span>
                       <p className="mt-2 font-doto text-xs font-bold tracking-[0.12em] uppercase text-[#000000]/75">
-                        Field photos to be added
+                        {selectedEntry.emptyPhotoNote ??
+                          "Field photos to be added"}
                       </p>
                     </div>
                   )}
                 </div>
-
-                {/* 2. Detailed Field Notes */}
-                <div className="mt-8 border-t border-[#B3B3B3]/50 pt-6">
-                  <div className="flex items-center justify-between gap-3">
-                    <p className="font-doto text-[11px] font-bold tracking-[0.14em] uppercase text-[#000000]/60">
-                      DETAILED FIELD NOTES
-                    </p>
-                    {selectedEntry.status === "UPCOMING" && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E61E32] px-2.5 py-0.5 font-doto text-[10px] font-bold tracking-[0.12em] uppercase text-[#E61E32]">
-                        <span
-                          aria-hidden="true"
-                          className="inline-block h-1.5 w-1.5 rounded-full bg-[#E61E32]"
-                        />
-                        UPCOMING
-                      </span>
-                    )}
-                  </div>
-
-                  <p className="mt-4 font-garamond text-[19px] leading-[1.72] text-[#000000]/90">
-                    {selectedEntry.details}
-                  </p>
-                </div>
-              </div>
+              </article>
             </motion.div>
           </div>
         )}
@@ -372,13 +397,13 @@ export function GroundworkTimeline({ entries }: GroundworkTimelineProps) {
 
       {/* Lightbox for Expanded Field Photo */}
       <AnimatePresence>
-        {expandedPhoto && selectedEntry && (
+        {expandedPhoto && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[60] flex items-center justify-center bg-[#000000]/90 p-5"
+            className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-[#000000]/92 p-5"
             onClick={() => setExpandedPhoto(null)}
           >
             <div
@@ -386,17 +411,20 @@ export function GroundworkTimeline({ entries }: GroundworkTimelineProps) {
               onClick={(e) => e.stopPropagation()}
             >
               <Image
-                src={expandedPhoto}
-                alt={selectedEntry.title}
-                width={1200}
-                height={900}
-                className="max-h-[82vh] w-auto object-contain"
+                src={expandedPhoto.src}
+                alt={expandedPhoto.caption}
+                width={1400}
+                height={1050}
+                className="max-h-[78vh] w-auto object-contain"
               />
+              <p className="border-t border-[#333333] bg-[#0A0A0A] px-5 py-3 font-garamond text-base text-[#FFFFFF]/90">
+                {expandedPhoto.caption}
+              </p>
               <button
                 type="button"
                 onClick={() => setExpandedPhoto(null)}
                 aria-label="Close expanded photo"
-                className="absolute right-3 top-3 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#000000]/80 font-doto text-xs font-bold text-[#FFFFFF] border border-[#FFFFFF]/30 hover:bg-[#E61E32] cursor-pointer"
+                className="absolute right-3 top-3 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[#FFFFFF]/30 bg-[#000000]/80 font-doto text-xs font-bold text-[#FFFFFF] hover:bg-[#E61E32] cursor-pointer"
               >
                 ✕
               </button>
