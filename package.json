@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "dither": "node scripts/dither-nature.mjs"
+    "dither": "node scripts/dither-nature.mjs",
+    "process-photo": "node scripts/process-photo.mjs",
+    "check-content": "node scripts/check-content.mjs"
   },
   "dependencies": {
     "framer-motion": "^15.0.3",

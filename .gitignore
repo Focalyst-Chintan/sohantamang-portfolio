@@ -40,6 +40,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# local specs & raw nature assets (never commit)
+# local specs, raw nature assets & photo inbox (never commit)
 /_specs/
 /_raw_nature/
+/_inbox/

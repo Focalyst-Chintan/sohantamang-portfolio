@@ -55,6 +55,12 @@ NEVER mention any of the following anywhere on the site:
 
 - **100% Static Export:** `next.config.ts` uses `output: 'export'` and `images: { unoptimized: true }` exporting to `out/` for Cloudflare Pages.
 
+## 9. DATA-ONLY UPDATE MODE
+
+- When asked to add a certificate, research study, conference, or groundwork entry, ONLY edit files under `src/data/`, `public/images/groundwork/`, `public/llms.txt`, `public/sitemap.xml` (`lastmod`), and `src/components/JsonLd.tsx` (only when a credential or study is schema-worthy).
+- Do NOT edit `src/app/`, CSS, fonts, color tokens, spacing, component layouts, or animations unless explicitly requested.
+- Always run `npm run check-content && npm run build` before committing or pushing.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
