@@ -381,7 +381,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   className={`relative flex min-h-[44px] flex-1 items-center justify-center rounded-full px-1.5 font-doto text-[10px] tracking-[0.04em] uppercase transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E61E32] ${
                     active
                       ? "text-[#000000] font-bold"
-                      : "text-[#B3B3B3] hover:text-[#FFFFFF]"
+                      : "text-neutral-300 hover:text-[#FFFFFF]"
                   }`}
                 >
                   {active && (

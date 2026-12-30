@@ -51,6 +51,56 @@ body {
   color: var(--bg);
 }
 
+.hero-poster {
+  container-type: inline-size;
+}
+
+.hero-portrait-mask {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000000 0%,
+    #000000 62%,
+    rgba(0, 0, 0, 0.65) 76%,
+    rgba(0, 0, 0, 0.22) 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000000 0%,
+    #000000 62%,
+    rgba(0, 0, 0, 0.65) 76%,
+    rgba(0, 0, 0, 0.22) 90%,
+    transparent 100%
+  );
+}
+
+.hero-feather-veil {
+  background:
+    linear-gradient(
+      to top,
+      #ffffff 0%,
+      rgba(255, 255, 255, 0.94) 10%,
+      rgba(255, 255, 255, 0.62) 22%,
+      rgba(255, 255, 255, 0.24) 33%,
+      rgba(255, 255, 255, 0) 44%
+    ),
+    radial-gradient(
+      ellipse 46% 24% at 68% 82%,
+      rgba(255, 255, 255, 0.62) 0%,
+      rgba(255, 255, 255, 0) 100%
+    );
+}
+
+.hero-side-feather {
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.65) 0%,
+    transparent 4%,
+    transparent 96%,
+    rgba(255, 255, 255, 0.65) 100%
+  );
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
