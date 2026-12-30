@@ -65,9 +65,8 @@ export const FLAGSHIP_BOOK: FlagshipBook = {
 };
 
 export const SIX_BOOK_BUNDLE = {
-  title: "Complete 6-Book System Combo Pack",
-  description:
-    "All six science-backed productivity and execution eBooks bundled together.",
+  title: "The 6-Book System Combo Pack",
+  description: "Get all six productivity eBooks together in one bundle.",
   checkoutUrl:
     "https://buy.polar.sh/polar_cl_xEFtKYubx9v9JA8gV6FCEqcaoIJkX5LvGLqpd3SP4qV",
 } as const;
@@ -78,7 +77,7 @@ export const PRODUCTIVITY_BOOKS: ProductivityBook[] = [
     title: "Unlooped",
     cover: "/images/books/unlooped.png",
     description:
-      "The science of disrupting bad habits and automatic behavioural loops.",
+      "Why we keep repeating habits we want to stop, and how to break automatic behavioral loops.",
     checkoutUrl:
       "https://buy.polar.sh/polar_cl_TRYMvux7wJWGy0OJXrf2V6Pxzk6xIGHVoqTsD3OnVss",
   },
@@ -87,7 +86,7 @@ export const PRODUCTIVITY_BOOKS: ProductivityBook[] = [
     title: "The Attention Reset",
     cover: "/images/books/the-attention-reset.png",
     description:
-      "Reclaiming focus from an environment built to capture digital attention.",
+      "Practical ways to reclaim focus from apps, feeds, and notifications built to capture it.",
     checkoutUrl:
       "https://buy.polar.sh/polar_cl_UJc0eLtffbBfmdytio3tAKQfqaO5K5cZTlCYy22zOp5",
   },
@@ -96,7 +95,7 @@ export const PRODUCTIVITY_BOOKS: ProductivityBook[] = [
     title: "What the Focus",
     cover: "/images/books/what-the-focus.png",
     description:
-      "A practical guide to cutting distractions, prioritizing effort, and executing on what matters.",
+      "A direct guide to cutting distractions, setting real priorities, and finishing work that matters.",
     checkoutUrl:
       "https://buy.polar.sh/polar_cl_66ZVf2rTYaRoTXkcN9HEZEKpbQEGaOxBaTY3u3DCP2C",
   },
@@ -105,7 +104,7 @@ export const PRODUCTIVITY_BOOKS: ProductivityBook[] = [
     title: "The Study Blueprint",
     cover: "/images/books/the-study-blueprint.png",
     description:
-      "A step-by-step, evidence-backed system for learning difficult material efficiently.",
+      "An evidence-backed system for learning difficult material efficiently and retaining it.",
     checkoutUrl:
       "https://buy.polar.sh/polar_cl_qxsrjpHNlOG8m9keILrDnZodTZafqArJTlqts1JiJBf",
   },
@@ -114,7 +113,7 @@ export const PRODUCTIVITY_BOOKS: ProductivityBook[] = [
     title: "The Modern Polymath",
     cover: "/images/books/the-modern-polymath.png",
     description:
-      "A framework for developing multiple high-value skills without becoming scattered.",
+      "A framework for building multiple high-value skills without spreading yourself thin.",
     checkoutUrl:
       "https://buy.polar.sh/polar_cl_yo8j0cBdQ5Kkf02rW9cTXfZBsLXxYRUw4ZWur1e2eTZ",
   },
@@ -123,7 +122,7 @@ export const PRODUCTIVITY_BOOKS: ProductivityBook[] = [
     title: "Don't Be Delusional",
     cover: "/images/books/dont-be-delusional.png",
     description:
-      "How ambitious self-belief turns into disciplined execution rather than fantasy.",
+      "How big ambition turns into disciplined daily execution instead of empty daydreaming.",
     checkoutUrl:
       "https://buy.polar.sh/polar_cl_msO1FKQIkWf2i6KVFnM2AQj8m2zlLA62F36Uz2FExAU",
   },

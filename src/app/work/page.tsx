@@ -1,30 +1,24 @@
 import type { Metadata } from "next";
 import { SiteShell } from "@/components/layout/SiteShell";
-import { KnowMoreButton } from "@/components/ui/KnowMoreButton";
+import { WorkPageContent } from "@/components/work/WorkPageContent";
+import { VENTURES } from "@/data/ventures";
+import { HACKATHONS_AND_RECOGNITION } from "@/data/hackathons";
+import { PROFILE } from "@/data/profile";
 
 export const metadata: Metadata = {
   title: "Work | Sohan Tamang",
-  description: "Ventures, products, hackathons, experience, and recognition.",
+  description:
+    "Products built, hackathons competed in, ventures, and education of Sohan Tamang.",
 };
 
 export default function WorkPage() {
   return (
     <SiteShell>
-      <section className="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-24">
-        <span className="font-doto text-xs tracking-[0.14em] uppercase text-[#E61E32]">
-          Work
-        </span>
-        <h1 className="mt-3 font-doto text-3xl font-bold tracking-[0.1em] uppercase sm:text-4xl">
-          Ventures &amp; Recognition
-        </h1>
-        <p className="mt-4 max-w-xl text-lg leading-relaxed text-[#000000]/75">
-          Full ventures, hackathons, and recognition showcase is scheduled for
-          Phase 2. Meanwhile, explore selected ventures from the homepage.
-        </p>
-        <div className="mt-8">
-          <KnowMoreButton href="/" label="Back to Home" />
-        </div>
-      </section>
+      <WorkPageContent
+        ventures={VENTURES}
+        hackathons={HACKATHONS_AND_RECOGNITION}
+        education={PROFILE.education}
+      />
     </SiteShell>
   );
 }

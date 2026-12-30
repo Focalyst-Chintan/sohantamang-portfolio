@@ -1,3 +1,8 @@
+export {
+  CONFERENCES_AND_WORKSHOPS,
+  type ConferenceEntry,
+} from "./conferences";
+
 export interface ResearchStudy {
   id: string;
   title: string;
@@ -18,14 +23,11 @@ export interface ProfessionalMembership {
   signatories: string;
 }
 
-export interface ConferenceEntry {
-  id: string;
-  title: string;
-  year: string;
-  role: string;
-  details: string;
-}
-
+/**
+ * Append future studies here (5 to 6+ upcoming studies supported out of the box).
+ * Set status to 'In Progress', 'Under Review', or 'Published' and optionally
+ * provide a doiUrl once published.
+ */
 export const RESEARCH_STUDIES: ResearchStudy[] = [
   {
     id: "silicon-vs-stethoscope",
@@ -34,7 +36,7 @@ export const RESEARCH_STUDIES: ResearchStudy[] = [
     role: "2nd Author",
     status: "In Progress",
     domain: "AI in Medical Education & Clinical Reasoning",
-    note: "Manuscript and analysis currently underway; unpublished.",
+    note: "Manuscript and analysis currently in progress. Unpublished.",
   },
 ];
 
@@ -44,20 +46,9 @@ export const PROFESSIONAL_MEMBERSHIPS: ProfessionalMembership[] = [
     organization: "European Academy of Neurology",
     shortName: "EAN",
     title: "Student Membership",
-    validity: "January 2027 – December 2027",
+    validity: "January 2027 to December 2027",
     reference: "MC-82835",
     signatories:
-      "Prof. Kailash P. Bhatia (President) & Prof. Jana Midelfart-Hoff (Secretary General)",
-  },
-];
-
-export const CONFERENCES_AND_WORKSHOPS: ConferenceEntry[] = [
-  {
-    id: "perizia-2025",
-    title: "Perizia 2025",
-    year: "2025",
-    role: "Attendee & Workshop Participant",
-    details:
-      "Attended Perizia 2025 and participated in multiple hands-on medical workshops.",
+      "Prof. Kailash P. Bhatia (President) and Prof. Jana Midelfart-Hoff (Secretary General)",
   },
 ];

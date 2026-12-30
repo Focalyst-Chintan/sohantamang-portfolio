@@ -7,6 +7,10 @@ export interface GroundworkEntry {
   summary: string;
   details: string;
   photoFolder: string;
+  /**
+   * Drop camp/event images into public/images/groundwork/<id>/ and list their
+   * public paths here (e.g. "/images/groundwork/2025-lions-club/01.jpg").
+   */
   photos: string[];
 }
 
@@ -17,9 +21,10 @@ export const GROUNDWORK_TIMELINE: GroundworkEntry[] = [
     title: "National Youth Day Healthcare Camp",
     location: "West Bengal",
     status: "UPCOMING",
-    summary: "Upcoming first 2027 community healthcare camp.",
+    summary:
+      "Upcoming community healthcare camp marking my first field camp of 2027.",
     details:
-      "Scheduled community healthcare camp on National Youth Day in West Bengal. Field notes and camp photographs will be archived here following the camp.",
+      "Scheduled participation in the National Youth Day local ground-level healthcare camp on 12 January 2027. Field notes and camp photographs will be logged here after completion.",
     photoFolder: "/images/groundwork/2027-national-youth-day/",
     photos: [],
   },
@@ -29,22 +34,23 @@ export const GROUNDWORK_TIMELINE: GroundworkEntry[] = [
     title: "Lions Club Blood Donation Camp",
     location: "West Bengal",
     status: "COMPLETED",
-    summary: "Participated in the Lions Club Blood Donation Camp and donated blood.",
+    summary:
+      "Participated in the Lions Club blood donation camp and donated blood.",
     details:
-      "Participated in the Lions Club Blood Donation Camp on 14 February 2025 and contributed through voluntary blood donation to support local clinical blood bank reserves.",
+      "Took part in the Lions Club blood donation drive on 14 February 2025 and contributed as a voluntary blood donor to support local blood bank reserves.",
     photoFolder: "/images/groundwork/2025-lions-club/",
     photos: [],
   },
   {
     id: "2024-siliguri",
     date: "2024",
-    title: "Siliguri Train Accident Relief, Emergency Blood Donation",
+    title: "Siliguri Train Accident Relief",
     location: "Siliguri, West Bengal",
     status: "COMPLETED",
     summary:
-      "Donated blood in Siliguri to support emergency treatment of victims of the 2024 train accident.",
+      "Donated blood in Siliguri to support emergency treatment for train accident victims.",
     details:
-      "Responded to the urgent medical call in Siliguri during the 2024 train accident relief effort by donating blood to support emergency trauma and surgical care for injured passengers.",
+      "Following the 2024 train accident near Siliguri, responded to the urgent need for donors and donated blood to assist in the emergency medical treatment of injured passengers.",
     photoFolder: "/images/groundwork/2024-siliguri/",
     photos: [],
   },
@@ -52,12 +58,12 @@ export const GROUNDWORK_TIMELINE: GroundworkEntry[] = [
     id: "2023-nss",
     date: "2023",
     title: "National Service Scheme (NSS) Volunteer",
-    location: "West Bengal",
+    location: "Malda, West Bengal",
     status: "COMPLETED",
     summary:
-      "Served as a National Service Scheme (NSS) volunteer supporting campus and community outreach initiatives.",
+      "Volunteered with the National Service Scheme on campus and local community drives.",
     details:
-      "Served as an active National Service Scheme (NSS) volunteer in 2023, participating in campus and community outreach initiatives.",
+      "Served as an active NSS volunteer in 2023, taking part in grassroots community outreach, awareness campaigns, and local service drives.",
     photoFolder: "/images/groundwork/2023-nss/",
     photos: [],
   },
