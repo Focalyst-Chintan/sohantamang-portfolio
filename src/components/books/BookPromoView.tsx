@@ -341,7 +341,7 @@ export function BookPromoView({
 
                 <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#B3B3B3]/50 pt-5">
                   <Link
-                    href="/#about"
+                    href="/about"
                     className="inline-flex min-h-[44px] items-center font-doto text-xs font-bold tracking-[0.12em] uppercase text-[#000000] underline decoration-[#B3B3B3] underline-offset-4 transition-colors duration-200 hover:decoration-[#E61E32]"
                   >
                     More about Sohan →

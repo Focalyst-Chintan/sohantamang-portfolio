@@ -15,7 +15,7 @@ import { EDITORIAL_EASE } from "@/components/motion/MotionPrimitives";
 
 const HEADER_NAV_ITEMS = [
   { href: "/", label: "HOME" },
-  { href: "/#about", label: "ABOUT" },
+  { href: "/about", label: "ABOUT" },
   { href: "/work", label: "WORK" },
   { href: "/research", label: "RESEARCH" },
   { href: "/groundwork", label: "GROUNDWORK" },
@@ -24,7 +24,7 @@ const HEADER_NAV_ITEMS = [
 
 const OVERLAY_NAV_ITEMS = [
   { href: "/", label: "Home" },
-  { href: "/#about", label: "About" },
+  { href: "/about", label: "About" },
   { href: "/work", label: "Work" },
   { href: "/research", label: "Research" },
   { href: "/groundwork", label: "Groundwork" },
@@ -40,7 +40,6 @@ const MOBILE_DOCK_ITEMS = [
 ] as const;
 
 function isRouteActive(pathname: string, href: string): boolean {
-  if (href === "/#about") return false;
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }

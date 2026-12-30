@@ -4,6 +4,7 @@ Sohan Tamang ("The Medical Techie") is a content creator, author, storyteller, a
 
 ## Canonical Site Routes
 - https://www.sohantamang.com/ : Home, biography, selected ventures, milestones, and featured book
+- https://www.sohantamang.com/about : Background, story, and timeline from Malda and Siliguri to IPGME&R, Kolkata
 - https://www.sohantamang.com/work : Ventures, products, hackathons, experience, recognition, and education
 - https://www.sohantamang.com/research : Active clinical AI research, EAN membership, conferences, and 12 verified certifications
 - https://www.sohantamang.com/groundwork : Chronological record of blood donations, community health camps, and fieldwork
