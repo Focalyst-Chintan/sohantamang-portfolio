@@ -8,6 +8,7 @@ Sohan Tamang ("The Medical Techie") is a content creator, author, storyteller, a
 - https://www.sohantamang.com/research : Active clinical AI research, EAN membership, conferences, and 12 verified certifications
 - https://www.sohantamang.com/groundwork : Chronological record of blood donations, community health camps, and fieldwork
 - https://www.sohantamang.com/books : Published memoir and the 6-Book Productivity System
+- https://www.sohantamang.com/iamnotdoneyet : Official book page for I Am Not Done Yet (memoir, reader reviews, free Chapter One, and purchase links)
 
 ## Ventures & Products
 - Focalyst (Solo Founder & Product Builder, May 2026 to Present): Cross-platform AI productivity app combining tasks, notes, habits, Pomodoro focus sessions, distraction blocking, voice notes, countdown goals, AI assistance, and analytics. Built with React Native, Supabase, and Gemini API; live on Apple App Store and Google Play. URL: https://focalyst.online/app
@@ -62,7 +63,11 @@ Creative:
 
 ## Books & Direct Checkout Links
 Flagship Memoir:
-- I Am Not Done Yet (Rated 4.8 / 5 on Amazon)
+- I Am Not Done Yet ("Even when love ends, life doesn't.")
+  - Official Book Page: https://www.sohantamang.com/iamnotdoneyet
+  - Genre: Memoir, Coming-of-Age, Contemporary Romance, Heartbreak
+  - Reader Rating: 4.8 / 5 on Amazon
+  - Summary: A memoir about modern love, heartbreak, and rebuilding your life after it falls apart.
   - Amazon India Paperback: https://www.amazon.in/dp/B0FT8DM8DS
   - Paperback International (Pothi): https://store.pothi.com/book/sohan-tamang-i-am-not-done-yet/
   - Free Chapter One (Google Drive): https://drive.google.com/file/d/1u0DfOxeo8zYe6sPC-k-Cnudda4T56rjV/view?usp=sharing

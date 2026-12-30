@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import type { FlagshipBook, ProductivityBook } from "@/data/books";
 import { KnowMoreButton } from "@/components/ui/KnowMoreButton";
@@ -19,6 +20,26 @@ interface BooksPageContentProps {
   };
   productivityBooks: ProductivityBook[];
   resourcesUrl: string;
+}
+
+function InternalArrowIcon() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-0.5"
+    >
+      <path d="M5 12h14" />
+      <path d="m12 5 7 7-7 7" />
+    </svg>
+  );
 }
 
 function SecondaryArrowIcon() {
@@ -131,7 +152,11 @@ export function BooksPageContent({
                     {flagshipBook.title}
                   </h3>
 
-                  <p className="mt-4 max-w-xl font-garamond text-[19px] leading-[1.68] text-[#000000]/80">
+                  <p className="mt-1.5 font-garamond text-xl font-medium text-[#000000]/70">
+                    {flagshipBook.subtitle}
+                  </p>
+
+                  <p className="mt-3.5 max-w-xl font-garamond text-[19px] leading-[1.68] text-[#000000]/80">
                     {flagshipBook.description}
                   </p>
 
@@ -143,6 +168,14 @@ export function BooksPageContent({
                         label={primaryAction.label}
                       />
                     )}
+
+                    <Link
+                      href={flagshipBook.promoPath}
+                      className="group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#E61E32] bg-[#FFFFFF] px-5 py-2.5 font-doto text-xs font-bold tracking-wider uppercase text-[#E61E32] transition-colors duration-200 hover:bg-[#E61E32] hover:text-[#FFFFFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E61E32]"
+                    >
+                      <span>Know More</span>
+                      <InternalArrowIcon />
+                    </Link>
 
                     {secondaryActions.map((action) => (
                       <a

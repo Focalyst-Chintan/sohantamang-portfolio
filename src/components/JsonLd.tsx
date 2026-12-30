@@ -87,16 +87,38 @@ export function JsonLd() {
         : []),
       {
         "@type": "Book",
-        "@id": `${FLAGSHIP_BOOK.links.amazonIndia}#book`,
+        "@id": `${SITE_URL}${FLAGSHIP_BOOK.promoPath}#book`,
         name: FLAGSHIP_BOOK.title,
+        alternateName: FLAGSHIP_BOOK.subtitle,
         description: FLAGSHIP_BOOK.description,
+        genre: FLAGSHIP_BOOK.genres,
         image: `${SITE_URL}${FLAGSHIP_BOOK.cover}`,
         author: { "@id": PERSON_ID },
-        url: FLAGSHIP_BOOK.links.amazonIndia,
+        url: `${SITE_URL}${FLAGSHIP_BOOK.promoPath}`,
         sameAs: [
+          FLAGSHIP_BOOK.links.amazonIndia,
           FLAGSHIP_BOOK.links.pothiInternational,
           FLAGSHIP_BOOK.links.polarEbook,
         ],
+        aggregateRating: {
+          "@type": "AggregateRating",
+          ratingValue: "4.8",
+          bestRating: "5",
+          ratingCount: FLAGSHIP_BOOK.reviews.length,
+        },
+        review: FLAGSHIP_BOOK.reviews.map((r) => ({
+          "@type": "Review",
+          author: {
+            "@type": "Person",
+            name: r.author,
+          },
+          reviewRating: {
+            "@type": "Rating",
+            ratingValue: String(r.rating),
+            bestRating: "5",
+          },
+          reviewBody: r.quote,
+        })),
       },
       ...PRODUCTIVITY_BOOKS.map((book) => ({
         "@type": "Book",
