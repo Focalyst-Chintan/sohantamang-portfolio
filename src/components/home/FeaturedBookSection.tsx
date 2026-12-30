@@ -79,10 +79,15 @@ export function FeaturedBookSection({ book }: { book: FlagshipBook }) {
 
               {/* Book Details & 4 Exact CTAs (Zero Italics) */}
               <div className="md:col-span-8">
-                <span className="font-doto text-[11px] font-bold tracking-[0.14em] uppercase text-[#E61E32]">
-                  {book.rating}
-                </span>
-                <h3 className="mt-2 font-garamond text-3xl font-semibold text-[#000000] sm:text-4xl">
+                <div className="flex items-baseline gap-3">
+                  <span className="font-doto text-3xl sm:text-4xl font-extrabold tracking-[0.04em] text-[#E61E32] leading-none">
+                    4.8 / 5
+                  </span>
+                  <span className="font-doto text-[11px] font-bold tracking-[0.14em] uppercase text-[#000000]/65">
+                    ON AMAZON
+                  </span>
+                </div>
+                <h3 className="mt-3 font-garamond text-3xl font-semibold text-[#000000] sm:text-4xl">
                   {book.title}
                 </h3>
                 <p className="mt-4 max-w-xl font-garamond text-[19px] leading-[1.68] text-[#000000]/80">

@@ -2,13 +2,13 @@
 
 Non-negotiable design, copy, and engineering rules for all phases. If any external skill's default aesthetic conflicts with these rules, **this file takes strict precedence**.
 
-## 1. Visual Palette (~98% Pure White & Pure Black)
+## 1. Visual Palette (Swiss Monochrome + Confident Crimson Accents)
 
 - **Primary Canvas (`--bg`):** `#FFFFFF` (Pure White)
 - **Subtle Surface (`--surface`):** `#F7F7F7` (solely for recessed bento cards and drawer panels)
 - **Primary Ink (`--ink`):** `#000000` (Pure Black)
 - **Structural Grey (`--grey`):** `#B3B3B3` (1px hairlines, muted dot-matrix inactive states, subtle metadata, timeline rails)
-- **Accent (`--crimson`):** `#E61E32` (Crimson Red — strictly `<= 2%` of screen area; reserved for active tab indicators, single active dot in dot-grids, small static status tags, and primary accent highlights inside key buttons)
+- **Accent (`--crimson`):** `#E61E32` (Crimson Red — confident Swiss-editorial typographic accent, ~5–10% visual presence: hero display anchor, split dark-band headings, active chapter rails, traveling scroll indicators, `///` geometric accents, ratings, static status tags, and primary button arrow badges)
 
 ## 2. Typography (`next/font/google` & Google Fonts)
 

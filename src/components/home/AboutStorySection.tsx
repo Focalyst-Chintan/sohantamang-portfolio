@@ -40,7 +40,7 @@ export function AboutStorySection() {
                               : { duration: 0.3, ease: EDITORIAL_EASE }
                           }
                           aria-hidden="true"
-                          className="absolute inset-y-0 -left-px w-[2px] bg-[#E61E32]"
+                          className="absolute inset-y-0 -left-[1.5px] w-[3px] bg-[#E61E32]"
                         />
                       )}
                       <a
@@ -79,8 +79,14 @@ export function AboutStorySection() {
                   idx === 0 ? "pb-10 sm:pb-14" : "py-10 sm:py-14"
                 } ${idx === PROFILE.story.length - 1 ? "pb-0" : ""}`}
               >
-                <h3 className="font-doto text-base font-bold tracking-[0.08em] uppercase text-[#000000] sm:text-lg">
-                  {chapter.title}
+                <h3 className="flex items-center gap-2.5 font-doto text-base font-bold tracking-[0.08em] uppercase text-[#000000] sm:text-lg">
+                  <span
+                    aria-hidden="true"
+                    className={`inline-block h-2 w-2 shrink-0 rounded-full transition-colors duration-200 ${
+                      activeId === chapter.id ? "bg-[#E61E32]" : "bg-[#B3B3B3]"
+                    }`}
+                  />
+                  <span>{chapter.title}</span>
                 </h3>
                 <p className="mt-4 font-garamond text-[19px] leading-[1.72] text-[#000000]/85 sm:text-[21px]">
                   {chapter.body}

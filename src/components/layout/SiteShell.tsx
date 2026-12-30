@@ -378,10 +378,10 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative flex min-h-[44px] flex-1 items-center justify-center rounded-full px-1.5 font-doto text-[10px] tracking-[0.04em] uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E61E32] ${
+                  className={`relative flex min-h-[44px] flex-1 items-center justify-center rounded-full px-1.5 font-doto text-[10px] tracking-[0.04em] uppercase transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E61E32] ${
                     active
                       ? "text-[#000000] font-bold"
-                      : "text-[#FFFFFF]/80 hover:text-[#FFFFFF]"
+                      : "text-[#B3B3B3] hover:text-[#FFFFFF]"
                   }`}
                 >
                   {active && (

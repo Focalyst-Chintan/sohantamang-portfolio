@@ -24,7 +24,7 @@ function PosterRow({
   return (
     <div className={`overflow-hidden ${className}`}>
       <motion.div
-        initial={{ y: 40, opacity: 0 }}
+        initial={{ y: 36, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{
           duration: 0.72,
@@ -47,7 +47,7 @@ export function HeroSection() {
     offset: ["start start", "end start"],
   });
 
-  const portraitY = useTransform(scrollYProgress, [0, 1], [-8, 28]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [-8, 26]);
 
   return (
     <section
@@ -55,56 +55,42 @@ export function HeroSection() {
       className="relative flex min-h-[88svh] flex-col justify-between border-b border-[#B3B3B3]/60 bg-[#FFFFFF]"
     >
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between px-5 pt-6 pb-7 sm:px-8 sm:pt-10 sm:pb-9 lg:pt-12">
-        {/* ================= DESKTOP (md+) 3-ROW POSTER GRID ================= */}
+        {/* ================= DESKTOP (md+) CLEAN 3-ROW POSTER LAYOUT ================= */}
         <div className="hidden md:flex flex-1 flex-col justify-center gap-5 lg:gap-7 py-4">
-          {/* Row 1: HI, + [I AM] pill spanning to SOHAN */}
+          {/* Row 1: Left HI, and Right I'M SOHAN with open white space */}
           <PosterRow delay={0.0}>
-            <div className="flex items-center justify-between gap-4 lg:gap-6">
-              <div className="flex items-center gap-3 lg:gap-4 shrink-0">
-                <span
-                  aria-hidden="true"
-                  className="font-doto font-extrabold uppercase tracking-[0.02em] text-[#000000] leading-[0.9]"
-                  style={{ fontSize: "clamp(3.5rem, 8.8vw, 8rem)" }}
-                >
-                  HI,
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="h-px w-8 lg:w-14 bg-[#B3B3B3]"
-                />
-                <span className="inline-flex items-center rounded-full border border-[#B3B3B3] px-3.5 py-1.5 font-doto text-xs font-bold tracking-[0.16em] uppercase text-[#000000]">
-                  I AM
-                </span>
-              </div>
-
+            <div className="flex items-baseline justify-between gap-6">
               <span
                 aria-hidden="true"
-                className="hidden lg:block h-px flex-1 bg-[#B3B3B3]/50"
-              />
-
-              <span
-                aria-hidden="true"
-                className="font-doto font-extrabold uppercase tracking-[0.02em] text-[#000000] leading-[0.9] text-right"
-                style={{ fontSize: "clamp(3.5rem, 8.8vw, 8rem)" }}
+                className="font-doto font-extrabold uppercase tracking-[0.02em] text-[#000000] leading-[0.88]"
+                style={{ fontSize: "clamp(3.2rem, 8vw, 7.5rem)" }}
               >
-                SOHAN
+                HI,
+              </span>
+
+              <span
+                aria-hidden="true"
+                className="font-doto font-extrabold uppercase tracking-[0.02em] text-[#000000] leading-[0.88] text-right"
+                style={{ fontSize: "clamp(3.2rem, 8vw, 7.5rem)" }}
+              >
+                I&apos;M SOHAN
               </span>
             </div>
           </PosterRow>
 
-          {/* Row 2: TAMANG  [ B&W Portrait Editorial Photo Block ] */}
+          {/* Row 2: Left TAMANG and Right B&W Portrait Editorial Frame */}
           <PosterRow delay={0.08}>
             <div className="flex items-center justify-between gap-6 lg:gap-10">
               <h1
                 aria-label={PROFILE.name}
-                className="font-doto font-extrabold uppercase tracking-[0.02em] text-[#000000] leading-[0.9] shrink-0"
-                style={{ fontSize: "clamp(3.5rem, 8.8vw, 8rem)" }}
+                className="font-doto font-extrabold uppercase tracking-[0.02em] text-[#000000] leading-[0.88] shrink-0"
+                style={{ fontSize: "clamp(3.2rem, 8vw, 7.5rem)" }}
               >
                 <span className="sr-only">Sohan </span>
                 TAMANG
               </h1>
 
-              <div className="relative h-[180px] md:h-[220px] lg:h-[260px] aspect-[4/3] shrink-0 overflow-hidden rounded-xl border border-[#B3B3B3]/60 bg-[#F7F7F7]">
+              <div className="relative h-[210px] lg:h-[260px] aspect-[4/3] shrink-0 overflow-hidden rounded-xl border border-[#B3B3B3]/60 bg-[#F7F7F7]">
                 <motion.div
                   style={prefersReduced ? undefined : { y: portraitY }}
                   className="relative h-full w-full scale-[1.08]"
@@ -122,23 +108,19 @@ export function HeroSection() {
             </div>
           </PosterRow>
 
-          {/* Row 3: Architectural Rule + Bold Upright THE MEDICAL TECHIE */}
+          {/* Row 3: Swiss /// Mark + Bold Crimson Red THE MEDICAL TECHIE */}
           <PosterRow delay={0.16}>
-            <div className="flex items-center justify-between gap-6 pt-1">
-              <div className="hidden lg:flex items-center gap-3 flex-1">
-                <span
-                  aria-hidden="true"
-                  className="inline-block h-2 w-2 rounded-full bg-[#E61E32]"
-                />
-                <span
-                  aria-hidden="true"
-                  className="h-px flex-1 bg-[#B3B3B3]/70"
-                />
-              </div>
+            <div className="flex items-baseline justify-between gap-6 pt-1">
+              <span
+                aria-hidden="true"
+                className="font-doto text-2xl lg:text-4xl font-extrabold tracking-[0.14em] text-[#000000] shrink-0"
+              >
+                {"///"}
+              </span>
 
               <p
-                className="font-garamond font-medium uppercase tracking-[0.04em] text-[#000000] leading-[0.95] text-right w-full lg:w-auto"
-                style={{ fontSize: "clamp(2.25rem, 5vw, 4.75rem)" }}
+                className="font-doto font-extrabold uppercase tracking-[0.03em] text-[#E61E32] leading-[0.94] text-right"
+                style={{ fontSize: "clamp(2rem, 4.9vw, 4.75rem)" }}
               >
                 {PROFILE.subtitle}
               </p>
@@ -146,29 +128,20 @@ export function HeroSection() {
           </PosterRow>
         </div>
 
-        {/* ================= MOBILE (< md) MAGAZINE COVER POSTER ================= */}
-        <div className="flex md:hidden flex-1 flex-col justify-center gap-4 py-2">
-          {/* Compact HI, + [I AM] row */}
+        {/* ================= MOBILE (< md) POSTER STACK ================= */}
+        <div className="flex md:hidden flex-1 flex-col justify-center gap-3.5 py-2">
+          {/* Top line: HI, I'M */}
           <PosterRow delay={0.0}>
-            <div className="flex items-center gap-3">
-              <span className="font-doto text-2xl font-extrabold uppercase tracking-[0.04em] text-[#000000] leading-none">
-                HI,
-              </span>
-              <span
-                aria-hidden="true"
-                className="h-px w-8 bg-[#B3B3B3]"
-              />
-              <span className="inline-flex items-center rounded-full border border-[#B3B3B3] px-3 py-1 font-doto text-[10px] font-bold tracking-[0.16em] uppercase text-[#000000]">
-                I AM
-              </span>
-            </div>
+            <p className="font-doto text-xl font-extrabold uppercase tracking-[0.06em] text-[#000000] leading-none">
+              HI, I&apos;M
+            </p>
           </PosterRow>
 
-          {/* Bold Full-Width SOHAN TAMANG */}
+          {/* Main display: SOHAN TAMANG */}
           <PosterRow delay={0.08}>
             <h1
-              className="font-doto font-extrabold uppercase tracking-[0.02em] text-[#000000] leading-[0.92]"
-              style={{ fontSize: "clamp(2.6rem, 12vw, 3.8rem)" }}
+              className="font-doto font-extrabold uppercase tracking-[0.02em] text-[#000000] leading-[0.9]"
+              style={{ fontSize: "clamp(2.65rem, 12.2vw, 3.85rem)" }}
             >
               SOHAN TAMANG
             </h1>
@@ -176,7 +149,7 @@ export function HeroSection() {
 
           {/* Prominent Framed B&W Portrait */}
           <PosterRow delay={0.14}>
-            <div className="relative w-full aspect-square max-h-[320px] overflow-hidden rounded-2xl border border-[#B3B3B3]/50 bg-[#F7F7F7]">
+            <div className="relative w-full aspect-[4/3] max-h-[290px] overflow-hidden rounded-xl border border-[#B3B3B3]/50 bg-[#F7F7F7]">
               <Image
                 src={PROFILE.portrait}
                 alt={PROFILE.name}
@@ -188,15 +161,15 @@ export function HeroSection() {
             </div>
           </PosterRow>
 
-          {/* Crisp Upright The Medical Techie */}
+          {/* Bold Crimson Red THE MEDICAL TECHIE */}
           <PosterRow delay={0.2}>
-            <p className="font-garamond text-2xl sm:text-3xl font-normal tracking-[0.01em] text-[#000000]">
+            <p className="font-doto text-2xl sm:text-3xl font-extrabold uppercase tracking-[0.04em] text-[#E61E32] leading-[1.02]">
               {PROFILE.subtitle}
             </p>
           </PosterRow>
         </div>
 
-        {/* ================= HERO BOTTOM STRIP (MOBILE & DESKTOP) ================= */}
+        {/* ================= HERO FOOTER STRIP ================= */}
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -226,12 +199,12 @@ export function HeroSection() {
           <a
             href="#about"
             aria-label="Scroll to My Story"
-            className="group inline-flex items-center gap-1.5 font-doto text-xs font-semibold tracking-[0.14em] uppercase text-[#000000]/75 transition-colors duration-200 hover:text-[#000000]"
+            className="group inline-flex items-center gap-1.5 font-doto text-xs font-bold tracking-[0.14em] uppercase text-[#E61E32] transition-opacity duration-200 hover:opacity-80"
           >
             <span>SCROLL</span>
             <span
               aria-hidden="true"
-              className="text-[#E61E32] transition-transform duration-200 group-hover:translate-y-0.5"
+              className="transition-transform duration-200 group-hover:translate-y-0.5"
             >
               ↓
             </span>

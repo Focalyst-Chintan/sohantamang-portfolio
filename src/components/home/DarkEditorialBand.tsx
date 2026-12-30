@@ -56,10 +56,11 @@ export function DarkEditorialBand({
   return (
     <section className="bg-[#000000] text-[#FFFFFF]">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-        {/* Band Header (No Numbers, No Italics) */}
+        {/* Band Header (Split White & Crimson) */}
         <ScrollReveal className="border-b border-[#333333] pb-8">
-          <h2 className="font-doto text-3xl font-extrabold leading-[1.08] tracking-[0.04em] uppercase text-[#FFFFFF] sm:text-5xl">
-            RESEARCH &amp; RECOGNITION
+          <h2 className="font-doto text-3xl font-extrabold leading-[1.08] tracking-[0.04em] uppercase sm:text-5xl">
+            <span className="text-[#FFFFFF]">RESEARCH &amp; </span>
+            <span className="text-[#E61E32]">RECOGNITION</span>
           </h2>
         </ScrollReveal>
 
@@ -69,6 +70,12 @@ export function DarkEditorialBand({
           <ScrollReveal delay={0.05}>
             <article className="flex h-full flex-col justify-between rounded-2xl border border-[#333333] bg-[#0A0A0A] p-6 sm:p-8">
               <div>
+                <span
+                  aria-hidden="true"
+                  className="block font-doto text-xs font-extrabold tracking-[0.18em] text-[#E61E32] mb-3"
+                >
+                  {"///"}
+                </span>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-doto text-[11px] tracking-[0.12em] uppercase text-[#B3B3B3]">
                     Systematic Review · {activeStudy.role}
@@ -97,6 +104,12 @@ export function DarkEditorialBand({
           <ScrollReveal delay={0.12}>
             <article className="flex h-full flex-col justify-between rounded-2xl border border-[#333333] bg-[#0A0A0A] p-6 sm:p-8">
               <div>
+                <span
+                  aria-hidden="true"
+                  className="block font-doto text-xs font-extrabold tracking-[0.18em] text-[#E61E32] mb-3"
+                >
+                  {"///"}
+                </span>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-doto text-[11px] tracking-[0.12em] uppercase text-[#B3B3B3]">
                     Professional Membership
@@ -155,7 +168,7 @@ export function DarkEditorialBand({
                   ease: EDITORIAL_EASE,
                 }}
                 whileHover={prefersReduced ? undefined : { x: 6 }}
-                className="group flex flex-col gap-1.5 py-5 transition-colors duration-200 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
+                className="group flex flex-col gap-1.5 border-l-2 border-transparent py-5 pl-0 transition-all duration-200 hover:border-[#E61E32] hover:pl-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
               >
                 <div className="min-w-0">
                   <p className="font-garamond text-xl font-medium text-[#FFFFFF]">

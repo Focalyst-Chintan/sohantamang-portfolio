@@ -123,6 +123,17 @@ export function VenturesArcShowcase({ ventures }: { ventures: Venture[] }) {
     mass: 0.5,
   });
 
+  const smoothTrackProgress = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 24,
+    mass: 0.5,
+  });
+  const travelingDotLeft = useTransform(
+    smoothTrackProgress,
+    [0, 1],
+    ["0%", "100%"]
+  );
+
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     const next = Math.min(
       total - 1,
@@ -173,57 +184,76 @@ export function VenturesArcShowcase({ ventures }: { ventures: Venture[] }) {
           </div>
 
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-center lg:gap-10">
-            {/* ================= MOBILE (< lg) COMPACT CURVED ARC INDICATOR ================= */}
+            {/* ================= MOBILE (< lg) STRAIGHT-LINE SCROLL TRACK ================= */}
             <div className="lg:hidden">
-              <div className="relative mx-auto w-full max-w-[360px] pb-2">
-                <svg
-                  viewBox="0 0 360 32"
-                  className="w-full h-8 overflow-visible"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M 16 26 Q 180 -6 344 26"
-                    fill="none"
-                    stroke="#B3B3B3"
-                    strokeWidth="1"
-                  />
-                  {items.map((venture, idx) => {
-                    const t = idx / Math.max(1, total - 1);
-                    // Quadratic Bezier P0(16,26), P1(180,-6), P2(344,26)
-                    const mt = 1 - t;
-                    const px = mt * mt * 16 + 2 * mt * t * 180 + t * t * 344;
-                    const py = mt * mt * 26 + 2 * mt * t * -6 + t * t * 26;
-                    const isCurrent = idx === activeIdx;
-                    return (
-                      <circle
-                        key={venture.id}
-                        cx={px}
-                        cy={py}
-                        r={isCurrent ? 5 : 3}
-                        fill={isCurrent ? "#E61E32" : "#B3B3B3"}
-                      />
-                    );
-                  })}
-                </svg>
+              {/* Animated Venture Name + Crimson Index Counter */}
+              <div className="mb-3 flex items-baseline justify-between gap-4">
+                <div className="min-h-[32px] overflow-hidden">
+                  <AnimatePresence mode="wait">
+                    <motion.p
+                      key={activeVenture.id}
+                      initial={prefersReduced ? false : { y: 12, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={prefersReduced ? undefined : { y: -10, opacity: 0 }}
+                      transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
+                      className="font-doto text-2xl font-extrabold tracking-[0.04em] uppercase text-[#000000]"
+                    >
+                      {activeVenture.name}
+                    </motion.p>
+                  </AnimatePresence>
+                </div>
 
-                <div className="mt-1 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                <span className="shrink-0 font-doto text-xs font-bold tracking-[0.14em] uppercase text-[#E61E32]">
+                  0{activeIdx + 1} / 0{total}
+                </span>
+              </div>
+
+              {/* Straight Horizontal 1px Steel Grey Line + Traveling Crimson Progress & Dot */}
+              <div className="relative flex h-9 items-center">
+                {/* Base 1px Steel Grey Line */}
+                <div className="relative h-px w-full bg-[#B3B3B3]/60">
+                  {/* Continuous Crimson Progress Fill */}
+                  <motion.div
+                    style={{
+                      scaleX: prefersReduced
+                        ? activeIdx / Math.max(1, total - 1)
+                        : smoothTrackProgress,
+                    }}
+                    className="absolute inset-y-0 left-0 w-full origin-left bg-[#E61E32]"
+                  />
+
+                  {/* 4 Evenly Spaced Tappable Tick Marks */}
                   {items.map((venture, idx) => {
-                    const isCurrent = idx === activeIdx;
+                    const pct = `${(idx / Math.max(1, total - 1)) * 100}%`;
                     return (
                       <button
                         key={venture.id}
                         type="button"
                         onClick={() => handleSelectStop(idx)}
-                        className={`min-h-[40px] rounded-full border px-3 py-1.5 font-doto text-[11px] tracking-[0.06em] uppercase transition-colors duration-200 cursor-pointer ${
-                          isCurrent
-                            ? "border-[#000000] bg-[#000000] font-bold text-[#FFFFFF]"
-                            : "border-[#B3B3B3] bg-[#FFFFFF] font-medium text-[#000000]/75"
-                        }`}
+                        aria-label={`Jump to ${venture.name}`}
+                        style={{ left: pct }}
+                        className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E61E32]"
                       >
-                        {venture.name}
+                        <span
+                          aria-hidden="true"
+                          className={`h-2.5 w-px transition-colors duration-200 ${
+                            idx <= activeIdx ? "bg-[#E61E32]" : "bg-[#B3B3B3]"
+                          }`}
+                        />
                       </button>
                     );
                   })}
+
+                  {/* Traveling 10px Crimson Red Dot */}
+                  <motion.span
+                    aria-hidden="true"
+                    style={{
+                      left: prefersReduced
+                        ? `${(activeIdx / Math.max(1, total - 1)) * 100}%`
+                        : travelingDotLeft,
+                    }}
+                    className="pointer-events-none absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E61E32]"
+                  />
                 </div>
               </div>
             </div>
