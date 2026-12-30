@@ -56,22 +56,10 @@ export function DarkEditorialBand({
   return (
     <section className="bg-[#000000] text-[#FFFFFF]">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-        {/* Band Header */}
+        {/* Band Header (No Numbers, No Italics) */}
         <ScrollReveal className="border-b border-[#333333] pb-8">
-          <div className="flex items-baseline gap-3">
-            <span className="font-doto text-xs font-bold tracking-[0.14em] text-[#E61E32]">
-              03
-            </span>
-            <span className="font-doto text-xs tracking-[0.14em] uppercase text-[#B3B3B3]">
-              Academic &amp; Recognition
-            </span>
-          </div>
-          <h2 className="mt-4 max-w-3xl font-doto text-3xl font-extrabold leading-[1.08] tracking-[0.04em] uppercase text-[#FFFFFF] sm:text-5xl">
-            Research, Milestones{" "}
-            <span className="font-garamond font-normal italic lowercase tracking-normal text-[#B3B3B3]">
-              &amp;
-            </span>{" "}
-            Recognition.
+          <h2 className="font-doto text-3xl font-extrabold leading-[1.08] tracking-[0.04em] uppercase text-[#FFFFFF] sm:text-5xl">
+            RESEARCH &amp; RECOGNITION
           </h2>
         </ScrollReveal>
 
@@ -94,7 +82,7 @@ export function DarkEditorialBand({
                   </span>
                 </div>
 
-                <h3 className="mt-5 font-garamond text-xl leading-snug font-semibold italic text-[#FFFFFF] sm:text-2xl">
+                <h3 className="mt-5 font-garamond text-xl leading-snug font-semibold text-[#FFFFFF] sm:text-2xl">
                   {activeStudy.title}
                 </h3>
 
@@ -170,7 +158,7 @@ export function DarkEditorialBand({
                 className="group flex flex-col gap-1.5 py-5 transition-colors duration-200 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
               >
                 <div className="min-w-0">
-                  <p className="font-garamond text-xl font-medium text-[#FFFFFF] transition-colors duration-200 group-hover:text-[#FFFFFF]">
+                  <p className="font-garamond text-xl font-medium text-[#FFFFFF]">
                     {row.title}
                   </p>
                   <p className="mt-1 font-garamond text-base leading-relaxed text-[#B3B3B3]">

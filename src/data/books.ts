@@ -33,7 +33,7 @@ export const FLAGSHIP_BOOK: FlagshipBook = {
   rating: "4.8 / 5 ON AMAZON",
   cover: "/images/books/i-am-not-done-yet.png",
   description:
-    "Published memoir on resilience, first-generation ambition, and pushing forward through setbacks.",
+    "A memoir about the year things stalled, starting over, and refusing to quit. Rated 4.8 out of 5 by readers on Amazon.",
   links: {
     amazonIndia: "https://www.amazon.in/dp/B0FT8DM8DS",
     pothiInternational:

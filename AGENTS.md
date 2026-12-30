@@ -10,27 +10,37 @@ Non-negotiable design, copy, and engineering rules for all phases. If any extern
 - **Structural Grey (`--grey`):** `#B3B3B3` (1px hairlines, muted dot-matrix inactive states, subtle metadata, timeline rails)
 - **Accent (`--crimson`):** `#E61E32` (Crimson Red — strictly `<= 2%` of screen area; reserved for active tab indicators, single active dot in dot-grids, small static status tags, and primary accent highlights inside key buttons)
 
-## 2. Typography (`next/font/google`)
+## 2. Typography (`next/font/google` & Google Fonts)
 
-- **Display Headings, Section Numbers, Micro-Labels & Badges:** `Doto` (Variable, Google Fonts)
-- **Body Copy, Subtitles & Long-Form Narrative:** `EB Garamond` (Variable, Google Fonts)
+- **Display Headings, Micro-Labels & Badges:** `Doto` (Google Fonts) with `ROND` variable axis fixed at `100` (`font-variation-settings: "ROND" 100;`) so every dot renders as a crisp Nothing OS-style circle, never a square.
+- **Body Copy, Subtitles & Long-Form Narrative:** `EB Garamond` (Variable, Google Fonts, `normal` style only)
+- **ZERO Italics:** `font-style: normal` everywhere across the entire site. Never use `italic`, `<em>`, or `<i>` italic styling on headings, subtitles, role labels, or book titles.
+- **ZERO Section Numbers or Nav Shortcut Numbers:** Never prefix nav links (`HOME`, `ABOUT`, `WORK`, `RESEARCH`, `GROUNDWORK`, `BOOKS`) or section headers with `01`, `02`, `03`, etc.
 
 ## 3. Assets & Portrait
 
 - **Portrait Path:** `/images/portrait.png` (ALWAYS use `/images/portrait.png`, never `.jpg`, rendered in crisp high-contrast black and white).
 - **Nature Motifs:** Monochrome dithered/halftone WebP assets in `public/images/nature/` generated via `npm run dither` (`scripts/dither-nature.mjs`).
 
-## 4. Hero Bio & Copy Rules
+## 4. Hero Bio, Interactions & Copy Rules
 
 - **Hero Bio Rule:** Display ONLY `"Sohan Tamang"` with `"The Medical Techie"` directly underneath. No long bio paragraph in the hero.
 - **Button Copy Rule:** Every venture, project, and groundwork card CTA button MUST read `"Know More"` (never `"Try it out"`).
+- **Direct Venture Links:** ZERO redundant modals when clicking `"Know More"` on a venture card that already shows its description. `"Know More"` must link directly to the venture's live URL.
 
-## 5. Motion Rules
+## 5. Anti-AI Slop Writing Rules (See `_specs/anti-ai-slop.md`)
+
+- **Plain Human Voice & Concrete Facts:** Write directly in ordinary language. State what exists, what was built, and what happened.
+- **ZERO Em Dashes (`—`):** Never use em dashes (`—`) anywhere on the site (including titles, metadata, UI copy, and data files).
+- **ZERO AI Buzzwords:** Never use words like *delve, tapestry, landscape, showcase, pivotal, crucial, intersection, transformative, foster, seamless, meticulous, vibrant, realm, underscore, testament, boast, align with, elevate, empower, holistic, synergy, cutting-edge, game-changer*.
+- **ZERO Brochure Fluff or Formulaic Contrasts:** Cut "In today's...", "It is not just X; it is Y", "Not only X, but also Y", "From X to Y", and empty praise without evidence. Remove any sentence that does not state a fact, example, reason, or limitation.
+
+## 6. Motion Rules
 
 - **ZERO pulsing animations anywhere** (no `animate-pulse`, no throbbing dots, no glowing rings, no infinite bounce).
 - Permitted motion: crisp scroll-triggered reveals, subtle scroll-linked parallax drift on nature motifs, smooth tab layout transitions, and spring-free `200ms` drawer transitions, with full `prefers-reduced-motion` support.
 
-## 6. Strict Content Exclusions
+## 7. Strict Content Exclusions
 
 NEVER mention any of the following anywhere on the site:
 - USMLE
@@ -41,7 +51,7 @@ NEVER mention any of the following anywhere on the site:
 - Downloadable CV / resume buttons
 - Availability for part-time MedTech roles / "open to work" banners
 
-## 7. Architecture & Hosting
+## 8. Architecture & Hosting
 
 - **100% Static Export:** `next.config.ts` uses `output: 'export'` and `images: { unoptimized: true }` exporting to `out/` for Cloudflare Pages.
 

@@ -21,13 +21,13 @@ export interface HackathonMilestone {
 export const HACKATHONS_AND_RECOGNITION: HackathonMilestone[] = [
   {
     id: "ef-fall-26",
-    title: "Entrepreneur First (EF) — Fall '26, Bengaluru",
+    title: "Entrepreneur First (EF), Fall '26, Bengaluru",
     subtitle: "Final Selection Event",
     date: "2026",
     summary:
       "Cleared the first two interview stages and advanced to the final selection hackathon in Bengaluru.",
     details:
-      "Worked on a MedTech startup concept — a doctor-patient CRM improving discoverability and patient acquisition with WhatsApp-based booking, rescheduling, and prescription workflows. Conducted founder outreach across Indian health-tech startups and also developed a concept for securing V2X communication in autonomous vehicles.",
+      "Worked on a MedTech startup concept: a doctor-patient CRM improving discoverability and patient acquisition with WhatsApp-based booking, rescheduling, and prescription workflows. Conducted founder outreach across Indian health-tech startups and also developed a concept for securing V2X communication in autonomous vehicles.",
     mediaSlots: [
       { label: "Reel 1" },
       { label: "Reel 2" },
@@ -37,7 +37,7 @@ export const HACKATHONS_AND_RECOGNITION: HackathonMilestone[] = [
   },
   {
     id: "google-ai-day-2026",
-    title: "Google AI Day for Startups India 2026 — IIM Calcutta",
+    title: "Google AI Day for Startups India 2026, IIM Calcutta",
     subtitle: "Top 5 Stage Showcase",
     date: "31 July 2026",
     summary:
@@ -59,13 +59,13 @@ export const HACKATHONS_AND_RECOGNITION: HackathonMilestone[] = [
     summary:
       "Completed an interdisciplinary internship with a formal Letter of Recommendation from the Head of Operations.",
     details:
-      "Completed an interdisciplinary internship combining full-stack development and genetic engineering. Received a formal Letter of Recommendation from the Head of Operations recognizing analytical thinking, intellectual curiosity, collaboration, initiative, and consistent delivery of high-quality work.",
+      "Completed an interdisciplinary internship combining full-stack development and genetic engineering. Received a formal Letter of Recommendation from the Head of Operations recognizing analytical thinking, collaboration, and consistent delivery.",
     featuredOnHome: true,
   },
   {
     id: "canva-community-labs-2026",
     title: "Kolkata Canva Community Labs 2026",
-    subtitle: "1st Place — Reel-Making Competition",
+    subtitle: "1st Place, Reel-Making Competition",
     date: "2026",
     summary: "1st Place in the reel-making competition.",
     details:
@@ -75,8 +75,8 @@ export const HACKATHONS_AND_RECOGNITION: HackathonMilestone[] = [
   },
   {
     id: "hp-dreams-unlocked-s1",
-    title: "HP Dreams Unlocked — Season 1",
-    subtitle: "Top 25 — Content Creation",
+    title: "HP Dreams Unlocked, Season 1",
+    subtitle: "Top 25, Content Creation",
     date: "Season 1",
     summary: "Top 25 in the Content Creation category.",
     details:

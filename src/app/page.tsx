@@ -23,16 +23,9 @@ export default function HomePage() {
 
   return (
     <SiteShell>
-      {/* Section 00 — Poster-Scale Editorial Hero */}
       <HeroSection />
-
-      {/* Section 01 — About / My Story */}
       <AboutStorySection />
-
-      {/* Section 02 — Selected Ventures (Interactive Arc Selector) */}
       <VenturesArcShowcase ventures={featuredVentures} />
-
-      {/* Section 03 — Full-Bleed Dark Editorial Band */}
       <DarkEditorialBand
         activeStudy={activeStudy}
         eanMembership={eanMembership}
@@ -40,8 +33,6 @@ export default function HomePage() {
         perizia={perizia}
         maldaSchool={maldaSchool}
       />
-
-      {/* Section 04 — Featured Book */}
       <FeaturedBookSection book={FLAGSHIP_BOOK} />
     </SiteShell>
   );

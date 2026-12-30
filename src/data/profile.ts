@@ -11,10 +11,9 @@ export interface EducationEntry {
 }
 
 export interface StoryChapter {
-  index: string;
+  id: string;
   title: string;
   body: string;
-  emphasisTitle?: string;
 }
 
 export const PROFILE = {
@@ -24,9 +23,6 @@ export const PROFILE = {
   portrait: "/images/portrait.png",
   email: "contact.sohantamang@gmail.com",
   domain: "https://sohantamang.com",
-  locationTag: "KOLKATA · IN",
-  institutionTag: "IPGME&R",
-  roleTag: "AUTHOR · BUILDER",
   socials: [
     {
       label: "Email",
@@ -51,20 +47,19 @@ export const PROFILE = {
   ] satisfies SocialLink[],
   story: [
     {
-      index: "01",
+      id: "roots-between-two-worlds",
       title: "Roots Between Two Worlds",
-      body: "My story begins with my grandfather, who left Nepal at twelve to build a life in Malda, West Bengal. My father grew up there as a school teacher and yoga trainer, and married my Bengali mother—giving me a childhood shaped by two cultures. Growing up in Malda between books, sketching, photography, and early documentaries on social issues and geopolitics taught me to observe closely, even while topping my district and ranking 7th in West Bengal in my Class X boards.",
+      body: "My grandfather left Nepal at twelve and settled in Malda, West Bengal. My father grew up there as a school teacher and yoga trainer and married my Bengali mother, so I grew up between two cultures. Most of my childhood went into reading, sketching, photography, and making short documentaries on social issues and geopolitics. At school, I ranked 1st in Malda district and 7th in West Bengal in my Class X boards.",
     },
     {
-      index: "02",
+      id: "storyteller-product-builder",
       title: "Storyteller & Product Builder",
-      body: "Academic pressure in Siliguri briefly paused my filmmaking, but I came back with a sharper lens: turning lived lessons into things people can actually hold and use. I published my memoir I Am Not Done Yet, wrote six productivity books, founded Chintan, and built Focalyst from scratch across mobile and web—taking rapid prototypes from the stage at Google AI Day for Startups at IIM Calcutta to the Entrepreneur First final selection hackathon in Bengaluru.",
-      emphasisTitle: "I Am Not Done Yet",
+      body: "Academic pressure in Siliguri forced me to pause filmmaking for a while. When I came back to creating, I wanted my work to live outside just videos. I wrote and published my memoir I Am Not Done Yet, followed by six productivity books. I started Chintan for journals and study systems, and built Focalyst from scratch across mobile and web. Along the way, I built Pitch Please in two hours on stage at Google AI Day for Startups at IIM Calcutta and made it to the Entrepreneur First final selection hackathon in Bengaluru.",
     },
     {
-      index: "03",
-      title: "Where Medicine Meets AI",
-      body: "Today, I am a content creator, author, storyteller, and tech enthusiast who happens to be pursuing MBBS at IPGME&R, Kolkata—drawn deeply toward research in AI, medicine, and healthcare systems. From co-authoring a systematic review comparing large language models with medical students to joining the European Academy of Neurology as a Student Member, I am documenting the intersection of clinical reality and modern technology as The Medical Techie.",
+      id: "medicine-and-ai",
+      title: "Medicine & AI",
+      body: "Right now I create content, write books, and build software while pursuing MBBS at IPGME&R in Kolkata. My main research interest is how AI actually works inside medicine and healthcare. I am the second author on an ongoing systematic review comparing large language models with medical students in exams, and a Student Member of the European Academy of Neurology. Under The Medical Techie, I document what happens where clinical medicine meets technology.",
     },
   ] satisfies StoryChapter[],
   education: [

@@ -9,25 +9,25 @@ interface KnowMoreButtonProps {
   ariaLabel?: string;
 }
 
-function DotMatrixArrow() {
+function CrispArrowIcon() {
   return (
     <span
       aria-hidden="true"
-      className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#E61E32] transition-transform duration-200 ease-out group-hover:translate-x-0.5"
+      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E61E32] text-[#FFFFFF] transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
     >
       <svg
-        width="10"
-        height="10"
-        viewBox="0 0 10 10"
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
         fill="none"
+        stroke="currentColor"
+        strokeWidth="2.25"
+        strokeLinecap="round"
+        strokeLinejoin="round"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <rect x="1" y="4.25" width="1.5" height="1.5" fill="#FFFFFF" />
-        <rect x="3.5" y="4.25" width="1.5" height="1.5" fill="#FFFFFF" />
-        <rect x="6" y="4.25" width="1.5" height="1.5" fill="#FFFFFF" />
-        <rect x="4.5" y="2" width="1.5" height="1.5" fill="#FFFFFF" />
-        <rect x="4.5" y="6.5" width="1.5" height="1.5" fill="#FFFFFF" />
-        <rect x="7.5" y="4.25" width="1.5" height="1.5" fill="#FFFFFF" />
+        <path d="M7 17L17 7" />
+        <path d="M8 7h9v9" />
       </svg>
     </span>
   );
@@ -42,7 +42,7 @@ export function KnowMoreButton({
   ariaLabel,
 }: KnowMoreButtonProps) {
   const baseClasses =
-    "group inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-full bg-[#000000] px-5 py-2.5 text-xs font-medium tracking-wider text-[#FFFFFF] uppercase font-doto transition-colors duration-200 ease-out hover:bg-[#1a1a1a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E61E32] cursor-pointer";
+    "group inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-full bg-[#000000] pl-5 pr-3 py-2 text-xs font-medium tracking-wider text-[#FFFFFF] uppercase font-doto transition-colors duration-200 ease-out hover:bg-[#1a1a1a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E61E32] cursor-pointer";
 
   const combined = `${baseClasses} ${className}`.trim();
 
@@ -57,7 +57,7 @@ export function KnowMoreButton({
           className={combined}
         >
           <span>{label}</span>
-          <DotMatrixArrow />
+          <CrispArrowIcon />
         </a>
       );
     }
@@ -65,7 +65,7 @@ export function KnowMoreButton({
     return (
       <Link href={href} aria-label={ariaLabel} className={combined}>
         <span>{label}</span>
-        <DotMatrixArrow />
+        <CrispArrowIcon />
       </Link>
     );
   }
@@ -78,7 +78,7 @@ export function KnowMoreButton({
       className={combined}
     >
       <span>{label}</span>
-      <DotMatrixArrow />
+      <CrispArrowIcon />
     </button>
   );
 }

@@ -3,7 +3,7 @@ import { SiteShell } from "@/components/layout/SiteShell";
 import { KnowMoreButton } from "@/components/ui/KnowMoreButton";
 
 export const metadata: Metadata = {
-  title: "Work — Sohan Tamang",
+  title: "Work | Sohan Tamang",
   description: "Ventures, products, hackathons, experience, and recognition.",
 };
 
@@ -12,7 +12,7 @@ export default function WorkPage() {
     <SiteShell>
       <section className="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-24">
         <span className="font-doto text-xs tracking-[0.14em] uppercase text-[#E61E32]">
-          01 / Work
+          Work
         </span>
         <h1 className="mt-3 font-doto text-3xl font-bold tracking-[0.1em] uppercase sm:text-4xl">
           Ventures &amp; Recognition

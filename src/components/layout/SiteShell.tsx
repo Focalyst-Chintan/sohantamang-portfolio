@@ -14,12 +14,21 @@ import { PROFILE } from "@/data/profile";
 import { EDITORIAL_EASE } from "@/components/motion/MotionPrimitives";
 
 const HEADER_NAV_ITEMS = [
-  { index: "01", href: "/", label: "Home" },
-  { index: "02", href: "/#about", label: "About" },
-  { index: "03", href: "/work", label: "Work" },
-  { index: "04", href: "/research", label: "Research" },
-  { index: "05", href: "/groundwork", label: "Groundwork" },
-  { index: "06", href: "/books", label: "Books" },
+  { href: "/", label: "HOME" },
+  { href: "/#about", label: "ABOUT" },
+  { href: "/work", label: "WORK" },
+  { href: "/research", label: "RESEARCH" },
+  { href: "/groundwork", label: "GROUNDWORK" },
+  { href: "/books", label: "BOOKS" },
+] as const;
+
+const OVERLAY_NAV_ITEMS = [
+  { href: "/", label: "Home" },
+  { href: "/#about", label: "About" },
+  { href: "/work", label: "Work" },
+  { href: "/research", label: "Research" },
+  { href: "/groundwork", label: "Groundwork" },
+  { href: "/books", label: "Books" },
 ] as const;
 
 const MOBILE_DOCK_ITEMS = [
@@ -187,7 +196,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             />
           </button>
 
-          {/* Center: Minimal Vertical Index Mark */}
+          {/* Center: Vertical Nameplate */}
           <div
             aria-hidden="true"
             className="hidden xl:flex flex-col items-center gap-3"
@@ -243,22 +252,19 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`group relative py-1 font-doto text-[11px] tracking-[0.12em] uppercase transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E61E32] ${
+                      className={`relative py-1 font-doto text-[11px] tracking-[0.12em] uppercase transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E61E32] ${
                         active
                           ? "text-[#000000] font-bold"
                           : "text-[#000000]/65 hover:text-[#000000]"
                       }`}
                     >
                       <span className="inline-flex items-center gap-1.5">
-                        <span
-                          className={`text-[10px] ${
-                            active
-                              ? "text-[#E61E32]"
-                              : "text-[#000000]/40 group-hover:text-[#E61E32]"
-                          } transition-colors duration-200`}
-                        >
-                          {item.index}
-                        </span>
+                        {active && (
+                          <span
+                            aria-hidden="true"
+                            className="inline-block h-1.5 w-1.5 rounded-full bg-[#E61E32]"
+                          />
+                        )}
                         <span>{item.label}</span>
                       </span>
                     </Link>
@@ -295,7 +301,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 <p className="font-doto text-sm font-extrabold tracking-[0.14em] uppercase">
                   {PROFILE.displayName}
                 </p>
-                <p className="mt-1.5 font-garamond text-lg italic text-[#000000]/75">
+                <p className="mt-1.5 font-garamond text-lg text-[#000000]/75">
                   {PROFILE.subtitle}
                 </p>
                 <a
@@ -308,19 +314,16 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
               <div>
                 <p className="font-doto text-[11px] tracking-[0.14em] uppercase text-[#000000]/55">
-                  Index
+                  Navigation
                 </p>
                 <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
-                  {HEADER_NAV_ITEMS.map((item) => (
+                  {OVERLAY_NAV_ITEMS.map((item) => (
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className="inline-flex items-baseline gap-2 hover:underline decoration-[#B3B3B3] underline-offset-4"
+                        className="hover:underline decoration-[#B3B3B3] underline-offset-4"
                       >
-                        <span className="font-doto text-[10px] text-[#000000]/45">
-                          {item.index}
-                        </span>
-                        <span>{item.label}</span>
+                        {item.label}
                       </Link>
                     </li>
                   ))}
@@ -438,13 +441,13 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 </button>
               </div>
 
-              {/* Oversized Stacked Navigation Rows */}
+              {/* Oversized Stacked Navigation Rows (Clean, No Numbers) */}
               <nav
-                aria-label="Full-screen site index"
+                aria-label="Full-screen site navigation"
                 className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 py-8 sm:px-8"
               >
                 <ul className="divide-y divide-[#B3B3B3]/25 border-y border-[#B3B3B3]/25">
-                  {HEADER_NAV_ITEMS.map((item, idx) => {
+                  {OVERLAY_NAV_ITEMS.map((item, idx) => {
                     const active = isRouteActive(pathname, item.href);
                     return (
                       <motion.li
@@ -463,26 +466,35 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                           onClick={() => setMenuOpen(false)}
                           className="group flex items-center justify-between gap-4 py-4 sm:py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E61E32]"
                         >
-                          <div className="flex items-baseline gap-3 sm:gap-5">
+                          <div className="flex items-center gap-3">
+                            {active && (
+                              <span
+                                aria-hidden="true"
+                                className="inline-block h-2 w-2 rounded-full bg-[#E61E32]"
+                              />
+                            )}
                             <span className="font-doto text-2xl font-bold tracking-[0.06em] uppercase text-[#FFFFFF] transition-transform duration-200 group-hover:translate-x-2 sm:text-4xl lg:text-5xl">
                               {item.label}
-                            </span>
-                            <span
-                              className={`font-doto text-sm sm:text-lg tracking-[0.1em] ${
-                                active
-                                  ? "text-[#E61E32]"
-                                  : "text-[#B3B3B3]/70 group-hover:text-[#E61E32]"
-                              } transition-colors duration-200`}
-                            >
-                              ({item.index})
                             </span>
                           </div>
 
                           <span
                             aria-hidden="true"
-                            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#B3B3B3]/45 text-base text-[#FFFFFF] transition-all duration-200 group-hover:border-[#E61E32] group-hover:bg-[#E61E32] group-hover:text-[#FFFFFF] sm:h-12 sm:w-12"
+                            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#B3B3B3]/45 text-[#FFFFFF] transition-all duration-200 group-hover:border-[#E61E32] group-hover:bg-[#E61E32] group-hover:text-[#FFFFFF] sm:h-12 sm:w-12"
                           >
-                            →
+                            <svg
+                              width="18"
+                              height="18"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
+                              <path d="M5 12h14" />
+                              <path d="m12 5 7 7-7 7" />
+                            </svg>
                           </span>
                         </Link>
                       </motion.li>
@@ -494,7 +506,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               {/* Overlay Footer Bar */}
               <div className="mx-auto flex w-full max-w-6xl flex-col gap-5 border-t border-[#B3B3B3]/25 px-5 py-6 sm:flex-row sm:items-end sm:justify-between sm:px-8">
                 <div>
-                  <p className="font-garamond text-base italic text-[#B3B3B3]">
+                  <p className="font-garamond text-base text-[#B3B3B3]">
                     Follow me.
                   </p>
                   <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-2">

@@ -3,7 +3,7 @@ import { SiteShell } from "@/components/layout/SiteShell";
 import { KnowMoreButton } from "@/components/ui/KnowMoreButton";
 
 export const metadata: Metadata = {
-  title: "Research — Sohan Tamang",
+  title: "Research | Sohan Tamang",
   description:
     "Active systematic reviews, EAN membership, medical conferences, and certifications.",
 };
@@ -13,7 +13,7 @@ export default function ResearchPage() {
     <SiteShell>
       <section className="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-24">
         <span className="font-doto text-xs tracking-[0.14em] uppercase text-[#E61E32]">
-          02 / Research
+          Research
         </span>
         <h1 className="mt-3 font-doto text-3xl font-bold tracking-[0.1em] uppercase sm:text-4xl">
           Research &amp; Certifications

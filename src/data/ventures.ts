@@ -12,11 +12,10 @@ export interface Venture {
   description: string;
   stack?: string[];
   primaryUrl?: string;
-  secondaryLink?: {
+  directLinks?: {
     label: string;
     href: string;
-  };
-  socials?: VentureSocial[];
+  }[];
   status?: "ACTIVE" | "LAUNCHING 2027";
   featuredOnHome?: boolean;
 }
@@ -26,10 +25,10 @@ export const VENTURES: Venture[] = [
     id: "focalyst",
     name: "Focalyst",
     role: "Solo Founder & Product Builder",
-    period: "May 2026 – Present",
+    period: "May 2026 to Present",
     logo: "/images/logos/focalyst.png",
     description:
-      "Cross-platform AI productivity platform integrating tasks, notes, habits, Pomodoro focus sessions, distraction blocking, voice notes, countdown goals, AI assistance, and productivity analytics. Independently owned the full product cycle from problem framing and design to development, testing, deployment, and iteration.",
+      "A cross-platform AI productivity app combining tasks, notes, habits, Pomodoro sessions, distraction blocking, voice notes, countdown goals, and analytics. Built and shipped independently across mobile and web.",
     stack: [
       "React Native",
       "Supabase",
@@ -47,22 +46,13 @@ export const VENTURES: Venture[] = [
     role: "Founder",
     logo: "/images/logos/chintan.png",
     description:
-      "Productivity and mindful living venture building physical productivity journals, science-backed eBooks, and practical systems to help ambitious people build extraordinary lives without burnout.",
-    stack: ["Physical Journals", "eBooks", "Mindful Systems"],
+      "A publishing and study-systems brand producing physical productivity journals and six science-backed eBooks for daily planning and focus.",
+    stack: ["Physical Journals", "eBooks", "Study Systems"],
     primaryUrl: "https://www.chintan.store/journals",
-    secondaryLink: {
-      label: "Resources Hub",
-      href: "https://www.chintan.store/resources",
-    },
-    socials: [
+    directLinks: [
+      { label: "Resources", href: "https://www.chintan.store/resources" },
       { label: "YouTube", href: "https://www.youtube.com/@ChintanGlobal" },
       { label: "Instagram", href: "https://www.instagram.com/chintan.shop" },
-      { label: "LinkedIn", href: "https://www.linkedin.com/in/chintanshop" },
-      { label: "X", href: "https://x.com/ChintanShop" },
-      {
-        label: "Facebook",
-        href: "https://www.facebook.com/profile.php?id=61576895600305",
-      },
     ],
     status: "ACTIVE",
     featuredOnHome: true,
@@ -70,10 +60,10 @@ export const VENTURES: Venture[] = [
   {
     id: "mindit",
     name: "MindIt",
-    role: "Founder / Creator",
+    role: "Founder & Creator",
     logo: "/images/logos/mindit.png",
     description:
-      "Mental health initiative focused on open conversations, awareness, and practical well-being support.",
+      "A mental health project created to encourage honest conversations, practical awareness, and accessible well-being support.",
     stack: ["Mental Health", "Awareness", "Well-Being"],
     primaryUrl: "https://ssrkgby2015.wixstudio.com/mindit",
     status: "ACTIVE",
@@ -83,10 +73,10 @@ export const VENTURES: Venture[] = [
     id: "pitch-please",
     name: "Pitch Please",
     role: "Builder",
-    period: "31 July 2026 — Google AI Day for Startups India, IIM Calcutta",
+    period: "31 July 2026, Google AI Day for Startups India, IIM Calcutta",
     logo: "/images/logos/pitch-please.png",
     description:
-      "AI-powered pitch simulator built in approximately two hours to help early-stage founders evaluate their startup ideas and prepare for tough VC and investor questions. Recognized among five participants invited on stage to showcase the MVP.",
+      "An AI pitch simulator built in two hours to help founders test startup ideas against investor questions. Selected among five participants to present the live MVP on stage.",
     stack: ["Rapid AI Prototyping", "Founder Pitch Simulation"],
     primaryUrl: "https://pitch-perfect-app-theta.vercel.app",
     status: "ACTIVE",
@@ -97,7 +87,7 @@ export const VENTURES: Venture[] = [
     name: "Medical Techie",
     role: "Creator & Host",
     description:
-      "Specialized short-form media channel breaking down MedTech breakthroughs, AI in healthcare, medical robotics, and global health-tech headlines for doctors, medical students, researchers, and healthcare builders.",
+      "Short-form media covering MedTech, AI in healthcare, medical robotics, and global health-tech news for doctors, medical students, and builders.",
     primaryUrl: "https://linkedin.com/in/storiesbysohan",
     status: "LAUNCHING 2027",
     featuredOnHome: false,

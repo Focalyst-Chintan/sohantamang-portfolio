@@ -38,7 +38,7 @@ export const GROUNDWORK_TIMELINE: GroundworkEntry[] = [
   {
     id: "2024-siliguri",
     date: "2024",
-    title: "Siliguri Train Accident Relief — Emergency Blood Donation",
+    title: "Siliguri Train Accident Relief, Emergency Blood Donation",
     location: "Siliguri, West Bengal",
     status: "COMPLETED",
     summary:
