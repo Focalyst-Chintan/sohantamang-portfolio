@@ -1,0 +1,88 @@
+# Sohan Tamang (The Medical Techie)
+
+Sohan Tamang ("The Medical Techie") is a content creator, author, storyteller, and tech enthusiast pursuing MBBS at the Institute of Post Graduate Medical Education & Research (IPGME&R), Kolkata, with a research focus on AI in medicine and healthcare. He is the founder of Focalyst and Chintan.
+
+## Canonical Site Routes
+- https://www.sohantamang.com/ : Home, biography, selected ventures, milestones, and featured book
+- https://www.sohantamang.com/work : Ventures, products, hackathons, experience, recognition, and education
+- https://www.sohantamang.com/research : Active clinical AI research, EAN membership, conferences, and 12 verified certifications
+- https://www.sohantamang.com/groundwork : Chronological record of blood donations, community health camps, and fieldwork
+- https://www.sohantamang.com/books : Published memoir and the 6-Book Productivity System
+
+## Ventures & Products
+- Focalyst (Solo Founder & Product Builder, May 2026 to Present): Cross-platform AI productivity app combining tasks, notes, habits, Pomodoro focus sessions, distraction blocking, voice notes, countdown goals, AI assistance, and analytics. Built with React Native, Supabase, and Gemini API; live on Apple App Store and Google Play. URL: https://focalyst.online/app
+- Chintan (Founder): Publishing and study-systems venture producing physical productivity journals, six science-backed eBooks, and practical systems for daily focus without burnout. Journals: https://www.chintan.store/journals | Resources: https://www.chintan.store/resources | YouTube: https://www.youtube.com/@ChintanGlobal | Instagram: https://www.instagram.com/chintan.shop | LinkedIn: https://www.linkedin.com/in/chintanshop | X: https://x.com/ChintanShop | Facebook: https://www.facebook.com/profile.php?id=61576895600305
+- MindIt (Founder & Creator): Mental health initiative built for open conversations, awareness, and practical well-being support. URL: https://ssrkgby2015.wixstudio.com/mindit
+- Pitch Please (Builder, 31 July 2026, Google AI Day for Startups India, IIM Calcutta): AI pitch simulator built in roughly two hours to help founders test startup ideas against tough VC and investor questions. Selected among five participants invited on stage to demo the live MVP. URL: https://pitch-perfect-app-theta.vercel.app
+- Medical Techie (Launching 2027, Active on LinkedIn): Upcoming specialized short-form media channel covering MedTech breakthroughs, AI in healthcare, medical robotics, and global health-tech headlines for doctors, medical students, researchers, and builders. URL: https://linkedin.com/in/storiesbysohan
+
+## Hackathons, Experience & Recognition
+- Entrepreneur First (EF), Fall '26, Bengaluru (Final Selection Event, 2026): Cleared the first two interview stages and advanced to the final selection hackathon in Bengaluru. Worked on a MedTech doctor-patient CRM concept with WhatsApp-based booking, rescheduling, and prescription workflows, conducted outreach with Indian health-tech founders, and explored securing V2X communication in autonomous vehicles.
+  - Episode 1: https://www.instagram.com/reel/DbtCvNiui_L/
+  - Episode 2: https://www.instagram.com/reel/DcA1-NJOe3C/
+  - Episode 3: https://www.instagram.com/reel/DcDvV4dO9jx/
+- Google AI Day for Startups India 2026, IIM Calcutta (31 July 2026): Built Pitch Please in roughly two hours using rapid AI-assisted prototyping and was selected among five participants invited on stage to demo the live MVP. Live App: https://pitch-perfect-app-theta.vercel.app | Reel: https://www.instagram.com/reel/DbizOihuXC6/
+- InternSpot Technologies Pvt. Ltd. (2026): Full Stack Development & Genetic Engineering Intern. Received a formal Letter of Recommendation from the Head of Operations recognizing analytical thinking, collaboration, initiative, and consistent delivery.
+- Kolkata Canva Community Labs 2026: 1st Place in the reel-making competition. Reel: https://www.instagram.com/reel/DZIAe6bObEB/
+- HP Dreams Unlocked, Season 1: Selected among the Top 25 in the Content Creation category.
+
+## Education
+- Institute of Post Graduate Medical Education & Research (IPGME&R), Kolkata: Pursuing MBBS
+- Malda Zilla School: WBCHSE Class XII (2022): 91% | WBBSE Class X (2020): 1st in Malda district, 7th in West Bengal
+
+## Research, Memberships & Conferences
+- Active Systematic Review (2nd Author, Status: In Progress, Unpublished): "Silicon versus Stethoscope in Medical Examinations: Comparing Large Language Models and Students: A Systematic Review"
+- Professional Membership: European Academy of Neurology (EAN), Student Membership, January 2027 to December 2027, Certificate Reference MC-82835. Signatories: Prof. Kailash P. Bhatia (President) and Prof. Jana Midelfart-Hoff (Secretary General).
+- Conferences & Workshops: Perizia 2025 (Attendee & Workshop Participant; took part in multiple hands-on medical workshops).
+
+## Verified Certifications (12 Total)
+Medical:
+- The Google AI for Healthcare Professionals Certificate | Google | Dec 2026 | ID: GoogleHealth-EM-2026-0245 (Valid through Oct 2029)
+- AIDS: Fear and Hope | University of Michigan (Coursera) | Dec 2026 | University Coursework
+
+Tech:
+- Google Cloud Innovator | Google | Nov 2025 | Program Member
+- Gen AI: Beyond the Chatbot | Google | Dec 2026
+- Gen AI: Unlock Foundational Concepts | Google | Dec 2026
+- Gen AI: Navigate the Landscape | Google | Dec 2026
+- Gen AI Apps: Transform Your Work | Google | Dec 2026
+- Gen AI Agents: Transform Your Organization | Google | Dec 2026
+
+Creative:
+- Digital Marketing Certified | HubSpot Academy | Dec 2026 | ID: rn29t4v9
+- Social Media Certified | HubSpot Academy | Dec 2026 | ID: nq02bzwl
+- Web Sales Achievement | TikTok | Dec 2026 | ID: 440931576
+- Advanced App Promotion Ads Achievement | TikTok | Dec 2026 | ID: 440828971
+
+## Groundwork & Community Health Record
+- 12 January 2027 | National Youth Day Healthcare Camp (West Bengal, Upcoming): Scheduled local ground-level community healthcare camp.
+- 14 February 2025 | Lions Club Blood Donation Camp (West Bengal): Participated in the Lions Club blood donation camp and donated blood as a voluntary donor.
+- 17 June 2024 | Siliguri Train Accident Relief (Siliguri, West Bengal): Donated blood in Siliguri following the 17 June 2024 train accident to support emergency treatment for injured victims.
+- 2023 | National Service Scheme (NSS) at Malda College (Malda, West Bengal): Volunteered in NSS campus and community programs (Independence Day, Raksha Bandhan, Teachers' Day, Swachh Bharat Abhiyan) and produced official video and media resources for Malda College's YouTube channel and website.
+
+## Books & Direct Checkout Links
+Flagship Memoir:
+- I Am Not Done Yet (Rated 4.8 / 5 on Amazon)
+  - Amazon India Paperback: https://www.amazon.in/dp/B0FT8DM8DS
+  - Paperback International (Pothi): https://store.pothi.com/book/sohan-tamang-i-am-not-done-yet/
+  - Free Chapter One (Google Drive): https://drive.google.com/file/d/1u0DfOxeo8zYe6sPC-k-Cnudda4T56rjV/view?usp=sharing
+  - eBook Download (Polar): https://polar.sh/checkout/polar_c_ao7ZdOrzHw8e7Phm1ac2L3DhxAf66zPfTxFjF0nsNGZ
+
+The 6-Book Productivity System:
+- Complete 6-Book System Combo Pack: https://buy.polar.sh/polar_cl_xEFtKYubx9v9JA8gV6FCEqcaoIJkX5LvGLqpd3SP4qV
+- Unlooped: https://buy.polar.sh/polar_cl_TRYMvux7wJWGy0OJXrf2V6Pxzk6xIGHVoqTsD3OnVss
+- The Attention Reset: https://buy.polar.sh/polar_cl_UJc0eLtffbBfmdytio3tAKQfqaO5K5cZTlCYy22zOp5
+- What the Focus: https://buy.polar.sh/polar_cl_66ZVf2rTYaRoTXkcN9HEZEKpbQEGaOxBaTY3u3DCP2C
+- The Study Blueprint: https://buy.polar.sh/polar_cl_qxsrjpHNlOG8m9keILrDnZodTZafqArJTlqts1JiJBf
+- The Modern Polymath: https://buy.polar.sh/polar_cl_yo8j0cBdQ5Kkf02rW9cTXfZBsLXxYRUw4ZWur1e2eTZ
+- Don't Be Delusional: https://buy.polar.sh/polar_cl_msO1FKQIkWf2i6KVFnM2AQj8m2zlLA62F36Uz2FExAU
+
+Free Resources:
+- Chintan Resource Library: https://www.chintan.store/resources
+
+## Contact & Official Profiles
+- Email: contact.sohantamang@gmail.com
+- Website: https://www.sohantamang.com
+- LinkedIn: https://linkedin.com/in/storiesbysohan
+- YouTube: https://youtube.com/@storiesbysohaan
+- Instagram: https://instagram.com/storiesbysohan

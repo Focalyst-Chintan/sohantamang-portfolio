@@ -9,9 +9,26 @@ import { CONFERENCES_AND_WORKSHOPS } from "@/data/conferences";
 import { CERTIFICATIONS } from "@/data/certifications";
 
 export const metadata: Metadata = {
-  title: "Research | Sohan Tamang",
+  title: "Research & Credentials | Sohan Tamang",
   description:
-    "Ongoing clinical AI research, European Academy of Neurology membership, medical conferences, and verified certifications.",
+    "Ongoing clinical AI systematic review, European Academy of Neurology (EAN) student membership, medical workshops, and 12 verified certifications.",
+  alternates: {
+    canonical: "/research",
+  },
+  openGraph: {
+    title: "Research & Credentials | Sohan Tamang",
+    description:
+      "Ongoing clinical AI research, EAN student membership, Perizia 2025 workshops, and verified certifications.",
+    url: "https://www.sohantamang.com/research",
+    images: [{ url: "/images/og-card.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Research & Credentials | Sohan Tamang",
+    description:
+      "Ongoing clinical AI research, EAN student membership, medical conferences, and verified coursework.",
+    images: ["/images/og-card.png"],
+  },
 };
 
 export default function ResearchPage() {

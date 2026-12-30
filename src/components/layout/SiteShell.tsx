@@ -278,7 +278,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 aria-expanded={menuOpen}
                 aria-controls="fullscreen-nav-overlay"
                 aria-label="Open navigation menu"
-                className="inline-flex min-h-[40px] sm:min-h-[42px] items-center gap-2.5 rounded-full bg-[#000000] px-4 sm:px-5 py-2 font-doto text-[11px] font-bold tracking-[0.14em] uppercase text-[#FFFFFF] transition-colors duration-200 hover:bg-[#1a1a1a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E61E32] cursor-pointer"
+                className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full bg-[#000000] px-4 sm:px-5 py-2 font-doto text-[11px] font-bold tracking-[0.14em] uppercase text-[#FFFFFF] transition-colors duration-200 hover:bg-[#1a1a1a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E61E32] cursor-pointer"
               >
                 <span>Menu</span>
                 <span
@@ -291,7 +291,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         </header>
 
         {/* Main Content */}
-        <main className="flex-1">{children}</main>
+        <main role="main" className="flex-1">{children}</main>
 
         {/* Monochrome Editorial Footer */}
         <footer className="border-t border-[#B3B3B3]/60 bg-[#FFFFFF] pb-28 pt-14 md:pb-16">
